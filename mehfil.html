@@ -1,0 +1,2346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5.0, viewport-fit=cover"/>
+<title>MEHFIL — Dual Ambient Radio (63+ New Mehfil Tracks & 36 Bhakti & Shoorveer Songs)</title>
+<meta name="author" content="Akarsh Singh"/>
+<meta name="theme-color" content="#1a0e08"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="MEHFIL"/>
+<meta name="description" content="A 24/7 dual-slide ambient radio. Gaaney skip mat karna, bas ek baar mehfil shuru kar do... baaqi ka mood main bana doonga. Created by Akarsh Singh."/>
+
+<link rel="icon" type="image/svg+xml" href="icon.svg"/>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Familjen+Grotesk:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Rozha+One&family=Yatra+One&display=swap" rel="stylesheet">
+
+<style>
+/* ==========================================================================
+   MEHFIL RADIO — ADAPTIVE RESPONSIVE (LAPTOP & MOBILE SPECIALIZED)
+   ========================================================================== */
+:root {
+  /* Mode 1: Trending New Songs */
+  --cream: #fbf7ee;
+  --sand: #d8c3b0;
+  --sand-dim: rgba(216, 195, 176, 0.65);
+  --shade: #180d08;
+  --shade-dark: #0d0603;
+  --theme-accent: #c0392b;
+  --theme-glow: rgba(192, 57, 43, 0.4);
+  --gold: #d4af37;
+  --gold-light: #fce49c;
+  --live: #22c55e;
+  
+  --glass-bg: rgba(28, 14, 9, 0.82);
+  --glass-border: rgba(251, 247, 238, 0.14);
+  --glass-hover: rgba(48, 24, 15, 0.94);
+  
+  --font-display: 'Familjen Grotesk', system-ui, -apple-system, sans-serif;
+  --font-bhakti: 'Yatra One', 'Rozha One', 'Cinzel', serif;
+  --font-serif: 'Cinzel', serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  
+  --radius-pill: 9999px;
+  --radius-card: 1.25rem;
+  --particle-color: 252, 228, 156;
+}
+
+/* Mode 2: Devotional Bhakti Theme */
+body.mode-devotional {
+  --cream: #fff9ee;
+  --sand: #f0ddc8;
+  --sand-dim: rgba(240, 221, 200, 0.7);
+  --shade: #1a0802;
+  --shade-dark: #0e0401;
+  --theme-accent: #e65100;
+  --theme-glow: rgba(255, 112, 67, 0.5);
+  --gold: #ffb300;
+  --gold-light: #ffe082;
+  
+  --glass-bg: rgba(34, 12, 3, 0.86);
+  --glass-border: rgba(255, 183, 77, 0.25);
+  --glass-hover: rgba(58, 22, 6, 0.96);
+  
+  --particle-color: 255, 183, 77;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
+  height: 100%;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--shade-dark);
+  color: var(--sand);
+  font-family: var(--font-display);
+  overflow-x: hidden;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  user-select: none;
+  transition: background-color 0.8s ease, color 0.5s ease;
+}
+
+/* ==========================================================================
+   DYNAMIC DUAL BACKDROP (Fixed across all slides)
+   ========================================================================== */
+.backdrop-container {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.backdrop-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1), transform 12s ease-out;
+  transform: scale(1.03);
+}
+.backdrop-layer.active {
+  opacity: 0.82;
+  transform: scale(1);
+}
+
+.saloon-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(18, 9, 5, 0.12) 0%, rgba(18, 9, 5, 0.65) 65%, rgba(8, 3, 2, 0.95) 100%);
+  transition: background 0.8s ease;
+}
+body.mode-devotional .saloon-vignette {
+  background: radial-gradient(ellipse at center, rgba(35, 12, 3, 0.05) 0%, rgba(25, 8, 2, 0.68) 65%, rgba(10, 3, 1, 0.98) 100%);
+}
+
+.saloon-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+#particlesCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.75;
+}
+
+/* ==========================================================================
+   2-SLIDE FULLSCREEN WRAPPER
+   ========================================================================== */
+.slides-container {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+}
+
+.radio-slide {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  padding: max(12px, env(safe-area-inset-top)) 16px max(110px, env(safe-area-inset-bottom));
+}
+@media(min-width: 768px) {
+  .radio-slide { padding: 20px 32px 130px; }
+}
+@media(min-width: 1024px) {
+  .radio-slide { padding: 24px 50px 140px; }
+}
+
+/* ==========================================================================
+   HEADER
+   ========================================================================== */
+.saloon-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.header-left-col {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+@media(min-width: 768px) {
+  .header-left-col { gap: 12px; }
+}
+
+.live-indicator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--cream);
+  font-weight: 600;
+}
+@media(min-width: 768px) {
+  .live-indicator { font-size: 13.5px; gap: 8px; }
+}
+
+.live-dot-wrap {
+  position: relative;
+  display: flex;
+  width: 7px;
+  height: 7px;
+}
+@media(min-width: 768px) {
+  .live-dot-wrap { width: 8px; height: 8px; }
+}
+
+.live-dot-ping {
+  position: absolute;
+  display: inline-flex;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--live);
+  opacity: 0.75;
+  animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+.live-dot-core {
+  position: relative;
+  display: inline-flex;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--live);
+}
+@keyframes ping {
+  75%, 100% { transform: scale(2.2); opacity: 0; }
+}
+
+.live-listeners-count {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--cream);
+}
+
+.station-freq-badge {
+  font: 700 9.5px var(--font-mono);
+  color: var(--gold-light);
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  letter-spacing: 0.8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+@media(min-width: 768px) {
+  .station-freq-badge { font-size: 11px; padding: 4px 10px; }
+}
+body.mode-devotional .station-freq-badge {
+  background: rgba(255, 179, 0, 0.18);
+  border-color: rgba(255, 179, 0, 0.45);
+  color: #ffe082;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+@media(min-width: 768px) {
+  .header-nav { gap: 8px; }
+}
+
+.saloon-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: var(--cream);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
+}
+@media(min-width: 768px) {
+  .saloon-chip { padding: 6px 14px; font-size: 12px; }
+}
+.saloon-chip:hover {
+  background: var(--glass-hover);
+  border-color: rgba(251, 247, 238, 0.35);
+  transform: translateY(-1px);
+}
+.saloon-chip.active {
+  background: var(--cream);
+  color: var(--shade-dark);
+  border-color: var(--cream);
+  font-weight: 800;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+}
+body.mode-devotional .saloon-chip.active {
+  background: linear-gradient(135deg, #ffe082 0%, #ffb300 100%);
+  color: #210802;
+  border-color: #ffe082;
+}
+
+@media(max-width: 580px) {
+  #chipNewSongs, #chipDevo { display: none; }
+}
+
+/* ==========================================================================
+   CENTER HERO SECTION
+   ========================================================================== */
+.hero-center-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin: auto 0;
+  padding: 8px 0;
+  width: 100%;
+}
+
+.radio-tuner-dial {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid var(--glass-border);
+  margin-bottom: 6px;
+  font: 600 9.5px var(--font-mono);
+  color: var(--sand);
+  letter-spacing: 0.8px;
+  transition: all 0.3s ease;
+}
+@media(min-width: 768px) {
+  .radio-tuner-dial { font-size: 11px; padding: 4px 14px; margin-bottom: 10px; }
+}
+body.mode-devotional .radio-tuner-dial {
+  border-color: rgba(255, 179, 0, 0.3);
+  background: rgba(20, 6, 1, 0.75);
+}
+
+.dial-wave {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 9px;
+}
+.dial-wave span {
+  width: 2px;
+  height: 100%;
+  background: var(--gold);
+  border-radius: 1px;
+  animation: dialBounce 0.8s ease infinite alternate;
+}
+.dial-wave span:nth-child(2) { animation-delay: 0.2s; }
+.dial-wave span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes dialBounce { 0% { height: 20%; } 100% { height: 100%; } }
+
+.hero-heading-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  width: 100%;
+}
+
+.hero-main-heading {
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 11vw, 8.5rem);
+  line-height: 0.9;
+  font-weight: 900;
+  color: var(--cream);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-shadow: 0 8px 35px rgba(0, 0, 0, 0.9), 0 0 30px var(--theme-glow);
+  transition: all 0.5s ease;
+}
+body.mode-devotional .hero-main-heading {
+  font-family: var(--font-bhakti);
+  color: #fff9ed;
+  letter-spacing: 0.02em;
+  text-shadow: 0 8px 35px rgba(0, 0, 0, 0.95), 0 0 40px rgba(255, 112, 67, 0.6);
+}
+
+.heading-mini-quote {
+  margin-top: 8px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(251, 247, 238, 0.15);
+  backdrop-filter: blur(14px);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: clamp(0.72rem, 2vw, 0.92rem);
+  font-weight: 500;
+  font-style: italic;
+  color: var(--cream);
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
+  max-width: 94%;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+@media(min-width: 768px) {
+  .heading-mini-quote { margin-top: 12px; padding: 5px 18px; }
+}
+body.mode-devotional .heading-mini-quote {
+  border-color: rgba(255, 183, 77, 0.3);
+  background: rgba(24, 8, 2, 0.65);
+  color: #ffe082;
+  font-style: normal;
+}
+.heading-mini-quote .quote-mark {
+  color: var(--gold-light);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ambient-pills-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+@media(min-width: 768px) {
+  .ambient-pills-bar { gap: 8px; margin-top: 16px; }
+}
+
+.ambient-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  color: var(--sand);
+  font-size: 10px;
+  font-family: var(--font-mono);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+@media(min-width: 768px) {
+  .ambient-chip-btn { font-size: 11.5px; padding: 6px 14px; }
+}
+.ambient-chip-btn:hover {
+  background: var(--glass-hover);
+  color: var(--cream);
+}
+.ambient-chip-btn.active {
+  background: var(--theme-accent);
+  color: #fff;
+  border-color: var(--theme-accent);
+  font-weight: 700;
+  box-shadow: 0 0 15px var(--theme-glow);
+}
+body.mode-devotional .ambient-chip-btn.active {
+  background: linear-gradient(135deg, #ff6f00 0%, #e65100 100%);
+  border-color: #ffa726;
+}
+
+.section-switch-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 14px auto 8px;
+  padding: 3px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  backdrop-filter: blur(20px);
+  max-width: 480px;
+  width: 94%;
+  transition: all 0.4s ease;
+}
+@media(min-width: 768px) {
+  .section-switch-container { margin: 18px auto 10px; padding: 4px; gap: 6px; }
+}
+
+.channel-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: transparent;
+  color: var(--sand);
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
+}
+@media(min-width: 768px) {
+  .channel-btn { font-size: 13px; padding: 9px 18px; gap: 8px; }
+}
+.channel-btn:hover:not(.active) {
+  color: var(--cream);
+  background: rgba(255, 255, 255, 0.06);
+}
+.channel-btn.active {
+  background: var(--cream);
+  color: var(--shade-dark);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  font-weight: 800;
+}
+body.mode-devotional .channel-btn.active {
+  background: linear-gradient(135deg, #ffe082 0%, #ffb300 100%);
+  color: #210802;
+  box-shadow: 0 4px 20px rgba(255, 179, 0, 0.4);
+}
+
+.drawer-toggle-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+@media(min-width: 768px) {
+  .drawer-toggle-wrapper { gap: 8px; }
+}
+
+.btn-open-drawer {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  color: var(--cream);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+@media(min-width: 768px) {
+  .btn-open-drawer { font-size: 12.5px; padding: 7px 18px; gap: 6px; }
+}
+.btn-open-drawer:hover {
+  background: var(--glass-hover);
+  transform: translateY(-1px);
+}
+
+.btn-secondary-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--glass-border);
+  background: rgba(0, 0, 0, 0.45);
+  color: var(--sand);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+@media(min-width: 768px) {
+  .btn-secondary-chip { font-size: 12px; padding: 7px 14px; gap: 6px; }
+}
+
+/* Slide 1 Bottom Scroll Indicator */
+.slide-scroll-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: rgba(251, 247, 238, 0.6);
+  font: 600 10.5px var(--font-mono);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 6px;
+}
+@media(min-width: 768px) {
+  .slide-scroll-indicator { font-size: 11px; margin-top: 10px; }
+}
+.slide-scroll-indicator:hover {
+  color: var(--cream);
+  transform: translateY(2px);
+}
+
+/* ==========================================================================
+   SLIDE 2: ROTATIONS & DETAILS SLIDE
+   ========================================================================== */
+.slide-details {
+  background: rgba(18, 8, 4, 0.88);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.details-inner-card {
+  width: 100%;
+  max-width: 740px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-header-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+@media(min-width: 768px) {
+  .brand-header-row { gap: 16px; margin-bottom: 18px; }
+}
+
+.brand-logo-seal {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #d4af37 0%, #8b152b 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 800;
+  border: 1.5px solid rgba(251, 247, 238, 0.35);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+  flex-shrink: 0;
+}
+@media(min-width: 768px) {
+  .brand-logo-seal { width: 48px; height: 48px; font-size: 22px; }
+}
+body.mode-devotional .brand-logo-seal {
+  background: linear-gradient(135deg, #ffb300 0%, #e65100 100%);
+  border-color: rgba(255, 213, 79, 0.6);
+}
+
+.brand-title-text h3 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--cream);
+  line-height: 1;
+}
+@media(min-width: 768px) {
+  .brand-title-text h3 { font-size: 26px; }
+}
+body.mode-devotional .brand-title-text h3 {
+  font-family: var(--font-bhakti);
+  color: #ffe082;
+}
+
+.brand-title-text p {
+  font: 600 9.5px var(--font-mono);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(216, 195, 176, 0.7);
+  margin-top: 4px;
+}
+@media(min-width: 768px) {
+  .brand-title-text p { font-size: 10.5px; margin-top: 5px; }
+}
+
+.shayari-quote-card {
+  border-left: 3px solid var(--theme-accent);
+  background: rgba(255, 255, 255, 0.03);
+  padding: 10px 14px;
+  border-radius: 0 12px 12px 0;
+  margin-bottom: 16px;
+}
+@media(min-width: 768px) {
+  .shayari-quote-card { padding: 12px 18px; margin-bottom: 20px; }
+}
+body.mode-devotional .shayari-quote-card {
+  border-left-color: #ffb300;
+  background: rgba(255, 179, 0, 0.04);
+}
+
+.brand-story-p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgba(216, 195, 176, 0.9);
+}
+@media(min-width: 768px) {
+  .brand-story-p { font-size: 14px; line-height: 1.7; }
+}
+
+.rotations-section-label {
+  font: 600 10.5px var(--font-mono);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(216, 195, 176, 0.6);
+  margin-bottom: 10px;
+}
+@media(min-width: 768px) {
+  .rotations-section-label { font-size: 11px; margin-bottom: 12px; }
+}
+
+.rotations-grid-box {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+@media(min-width: 600px) {
+  .rotations-grid-box { grid-template-columns: 1fr 1fr; gap: 12px 30px; margin-bottom: 22px; }
+}
+
+.rotation-item-link {
+  color: rgba(251, 247, 238, 0.9);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  padding: 3px 0;
+}
+@media(min-width: 768px) {
+  .rotation-item-link { font-size: 14px; }
+}
+.rotation-item-link:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transform: translateX(4px);
+}
+
+.action-chips-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+@media(min-width: 768px) {
+  .action-chips-row { gap: 10px; margin-bottom: 20px; }
+}
+
+.action-chip-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  color: var(--cream);
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+@media(min-width: 768px) {
+  .action-chip-pill { padding: 7px 16px; font-size: 12px; gap: 8px; }
+}
+.action-chip-pill:hover {
+  background: var(--glass-hover);
+  border-color: rgba(251, 247, 238, 0.35);
+  transform: translateY(-2px);
+}
+
+.details-legal-p {
+  font-size: 11px;
+  line-height: 1.6;
+  color: rgba(216, 195, 176, 0.55);
+  border-top: 1px solid rgba(251, 247, 238, 0.08);
+  padding-top: 12px;
+}
+@media(min-width: 768px) {
+  .details-legal-p { font-size: 11.5px; line-height: 1.65; padding-top: 16px; }
+}
+
+.details-creator-p {
+  margin-top: 6px;
+  font: 600 10.5px var(--font-mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(216, 195, 176, 0.5);
+}
+@media(min-width: 768px) {
+  .details-creator-p { font-size: 11px; margin-top: 8px; }
+}
+.details-creator-p b {
+  color: var(--cream);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   FIXED BOTTOM CAPSULE PLAYER
+   ========================================================================== */
+.fixed-bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: max(0.6rem, env(safe-area-inset-bottom));
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  padding: 0 10px;
+}
+@media(min-width: 768px) {
+  .fixed-bottom-bar { bottom: 1.2rem; padding: 0 20px; }
+}
+
+.player-capsule-wrapper {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 39rem;
+  margin: 0 auto;
+}
+
+.saloon-glass-capsule {
+  background: var(--glass-bg);
+  backdrop-filter: blur(35px);
+  -webkit-backdrop-filter: blur(35px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: var(--radius-pill);
+  padding: 6px 12px 6px 6px;
+  width: 100%;
+  transition: all 0.4s ease;
+}
+@media(min-width: 768px) {
+  .saloon-glass-capsule { gap: 16px; padding: 10px 20px 10px 10px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9); }
+}
+body.mode-devotional .saloon-glass-capsule {
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9), 0 0 30px rgba(255, 112, 67, 0.25);
+  border-color: rgba(255, 183, 77, 0.3);
+}
+
+.capsule-album-thumb {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+  border: 1.5px solid rgba(251, 247, 238, 0.3);
+  cursor: pointer;
+}
+@media(min-width: 768px) {
+  .capsule-album-thumb { width: 52px; height: 52px; }
+}
+body.mode-devotional .capsule-album-thumb {
+  border-color: rgba(255, 213, 79, 0.6);
+  box-shadow: 0 0 15px rgba(255, 179, 0, 0.4);
+}
+.capsule-album-thumb.spinning {
+  animation: spinArt 12s linear infinite;
+}
+@keyframes spinArt { to { transform: rotate(360deg); } }
+
+.capsule-track-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.capsule-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--cream);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+@media(min-width: 768px) { .capsule-title { font-size: 14.5px; } }
+
+.capsule-artist {
+  font-size: 10px;
+  color: rgba(251, 247, 238, 0.6);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media(min-width: 768px) { .capsule-artist { font-size: 11.5px; } }
+body.mode-devotional .capsule-artist {
+  color: rgba(255, 224, 130, 0.65);
+}
+
+.capsule-progress-row {
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+@media(min-width: 768px) { .capsule-progress-row { margin-top: 6px; gap: 8px; } }
+
+.saloon-range {
+  width: 100%;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: rgba(251, 247, 238, 0.18);
+  appearance: none;
+  -webkit-appearance: none;
+  outline: none;
+  cursor: pointer;
+}
+body.mode-devotional .saloon-range {
+  background: rgba(255, 179, 0, 0.2);
+}
+.saloon-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--cream);
+  cursor: pointer;
+}
+body.mode-devotional .saloon-range::-webkit-slider-thumb {
+  background: #ffe082;
+  box-shadow: 0 0 6px #ffa000;
+}
+
+.capsule-time-stamp {
+  font: 9.5px var(--font-mono);
+  color: rgba(251, 247, 238, 0.6);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+@media(min-width: 768px) { .capsule-time-stamp { font-size: 10.5px; } }
+
+.capsule-controls-box {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+@media(min-width: 768px) { .capsule-controls-box { gap: 8px; } }
+
+.saloon-icon-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  color: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+@media(min-width: 768px) {
+  .saloon-icon-btn { width: 34px; height: 34px; }
+}
+.saloon-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: scale(1.1);
+}
+
+.saloon-play-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--shade-dark);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  transition: all 0.2s ease;
+}
+@media(min-width: 768px) {
+  .saloon-play-btn { width: 44px; height: 44px; }
+}
+.saloon-play-btn:hover {
+  transform: scale(1.08);
+  background: #fff;
+}
+body.mode-devotional .saloon-play-btn {
+  background: linear-gradient(135deg, #ffe082 0%, #ffb300 100%);
+  color: #210802;
+  box-shadow: 0 4px 18px rgba(255, 179, 0, 0.45);
+}
+
+.volume-capsule-ctrl {
+  display: none;
+  align-items: center;
+  gap: 6px;
+}
+@media(min-width: 768px) {
+  .volume-capsule-ctrl { display: flex; }
+}
+.vol-mini-slider {
+  width: 55px;
+  height: 3px;
+  border-radius: var(--radius-pill);
+  background: rgba(251, 247, 238, 0.2);
+  appearance: none;
+  -webkit-appearance: none;
+  outline: none;
+  cursor: pointer;
+}
+.vol-mini-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cream);
+  cursor: pointer;
+}
+body.mode-devotional .vol-mini-slider::-webkit-slider-thumb {
+  background: #ffe082;
+}
+
+.footer-micro-contact {
+  display: block;
+  text-align: center;
+  font-size: 10px;
+  color: rgba(251, 247, 238, 0.45);
+  text-decoration: none;
+  margin-top: 4px;
+  transition: color 0.2s ease;
+}
+@media(min-width: 768px) {
+  .footer-micro-contact { font-size: 11px; margin-top: 6px; }
+}
+.footer-micro-contact:hover { color: var(--cream); }
+
+/* ==========================================================================
+   MODAL PLAYLIST DRAWER
+   ========================================================================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 5, 3, 0.82);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  z-index: 150;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media(min-width: 768px) {
+  .modal-backdrop { align-items: center; padding: 20px; }
+}
+.modal-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.drawer-glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(35px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px 20px 0 0;
+  padding: 16px 16px 30px;
+  width: 100%;
+  max-width: 720px;
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.9);
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+}
+@media(min-width: 768px) {
+  .drawer-glass-card {
+    border-radius: var(--radius-card);
+    padding: 22px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9);
+    max-height: 84vh;
+  }
+}
+
+.mobile-pull-handle {
+  width: 36px;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: rgba(251, 247, 238, 0.3);
+  margin: 0 auto 12px;
+  display: block;
+}
+@media(min-width: 768px) {
+  .mobile-pull-handle { display: none; }
+}
+
+.drawer-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.drawer-channel-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--cream);
+}
+@media(min-width: 768px) {
+  .drawer-channel-title { font-size: 19px; }
+}
+body.mode-devotional .drawer-channel-title {
+  font-family: var(--font-bhakti);
+  color: #ffe082;
+}
+
+.btn-close-modal {
+  background: transparent;
+  border: none;
+  color: var(--sand);
+  font-size: 20px;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+.btn-close-modal:hover { color: #fff; }
+
+.modal-search-box {
+  margin-bottom: 10px;
+  position: relative;
+}
+.modal-search-input {
+  width: 100%;
+  padding: 8px 16px 8px 34px;
+  border-radius: var(--radius-pill);
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid var(--glass-border);
+  color: #fff;
+  font: 500 12.5px var(--font-display);
+  outline: none;
+}
+@media(min-width: 768px) {
+  .modal-search-input { font-size: 13.5px; padding: 9px 18px 9px 38px; }
+}
+.modal-search-input:focus { border-color: var(--gold); }
+.modal-search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--sand-dim);
+  pointer-events: none;
+}
+
+.track-filter-chips {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.track-filter-chips::-webkit-scrollbar { display: none; }
+
+.mini-chip {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font: 600 10.5px var(--font-mono);
+  color: var(--sand);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+@media(min-width: 768px) {
+  .mini-chip { padding: 5px 13px; font-size: 11.5px; }
+}
+.mini-chip:hover { border-color: var(--sand); color: var(--cream); }
+.mini-chip.active {
+  background: var(--theme-accent);
+  color: #fff;
+  border-color: var(--theme-accent);
+  font-weight: 700;
+}
+body.mode-devotional .mini-chip.active {
+  background: linear-gradient(135deg, #ff6f00, #e65100);
+  border-color: #ffa726;
+}
+
+.radio-tracks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  overflow-y: auto;
+  padding-right: 2px;
+  scrollbar-width: thin;
+}
+
+.radio-track-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(18, 9, 5, 0.4);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+@media(min-width: 768px) {
+  .radio-track-row { gap: 12px; padding: 9px 12px; border-radius: 12px; }
+}
+.radio-track-row:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--glass-border);
+  transform: translateX(3px);
+}
+.radio-track-row.tuning-now {
+  background: rgba(192, 57, 43, 0.25);
+  border-color: var(--theme-accent);
+}
+body.mode-devotional .radio-track-row.tuning-now {
+  background: rgba(230, 81, 0, 0.3);
+  border-color: #ffa726;
+}
+
+.track-thumb-mini {
+  width: 40px;
+  height: 40px;
+  border-radius: 7px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+@media(min-width: 768px) {
+  .track-thumb-mini { width: 44px; height: 44px; border-radius: 8px; }
+}
+
+.track-meta-col {
+  flex: 1;
+  min-width: 0;
+}
+.track-row-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--cream);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media(min-width: 768px) { .track-row-title { font-size: 13.5px; } }
+
+.track-row-artist {
+  font-size: 10.5px;
+  color: rgba(216, 195, 176, 0.75);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media(min-width: 768px) { .track-row-artist { font-size: 11px; } }
+
+.track-duration-text {
+  font: 10px var(--font-mono);
+  color: rgba(216, 195, 176, 0.5);
+}
+@media(min-width: 768px) { .track-duration-text { font-size: 11px; } }
+
+/* Static Tuning Flash */
+.tuning-noise-flash {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.04);
+  pointer-events: none;
+  z-index: 99;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.tuning-noise-flash.flash { opacity: 1; }
+</style>
+</head>
+<body class="mode-new-songs">
+
+<!-- DUAL CROSS-FADING BACKDROPS -->
+<div class="backdrop-container">
+  <!-- Layer 1: Trending New Songs (Heritage Sunset Archway) -->
+  <img class="backdrop-layer active" id="bgStreet" src="https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=2400&auto=format&fit=crop" alt="Indian Heritage Ambience">
+  
+  <!-- Layer 2: Bhakti Sanctuary (Custom Generated Sacred Indian Mandir / Temple Ambience) -->
+  <img class="backdrop-layer" id="bgTemple" src="temple_bg.jpg" alt="Sacred Indian Mandir Temple Ambience">
+
+  <canvas id="particlesCanvas"></canvas>
+  <div class="saloon-vignette"></div>
+  <div class="saloon-grain"></div>
+</div>
+
+<div class="tuning-noise-flash" id="noiseFlash"></div>
+
+<!-- 2 FULLSCREEN SNAP SLIDES -->
+<div class="slides-container">
+
+  <!-- ======================================================================
+       SLIDE 1: MAIN RADIO HERO INTERFACE
+       ====================================================================== -->
+  <section class="radio-slide" id="slide1">
+    
+    <!-- Top Header -->
+    <header class="saloon-header">
+      <div class="header-left-col">
+        <div class="live-indicator">
+          <span class="live-dot-wrap">
+            <span class="live-dot-ping"></span>
+            <span class="live-dot-core"></span>
+          </span>
+          <span class="live-listeners-count" id="liveCountText">1,482</span>
+          <span style="opacity: 0.7;">online</span>
+        </div>
+
+        <div class="station-freq-badge" id="stationFreqBadge">
+          <span>📻 98.4 FM</span>
+        </div>
+      </div>
+
+      <!-- Navigation Chips -->
+      <nav class="header-nav">
+        <button class="saloon-chip active" id="chipNewSongs" onclick="selectChannel('new_songs')">
+          🌟 New Songs (63+)
+        </button>
+        <button class="saloon-chip" id="chipDevo" onclick="selectChannel('devotional')">
+          🪔 Bhakti (36)
+        </button>
+        <button class="saloon-chip" onclick="openPlaylistModal()">
+          🎵 Library
+        </button>
+        <button class="saloon-chip" onclick="scrollToSlide(2)">
+          📖 About
+        </button>
+      </nav>
+    </header>
+
+    <!-- Center Hero Mehfil Branding with Mini Quote -->
+    <div class="hero-center-container">
+      <div class="radio-tuner-dial">
+        <div class="dial-wave">
+          <span></span><span></span><span></span>
+        </div>
+        <span id="tunerDialText">TODAY'S TRENDING HITS · 98.4 FM</span>
+      </div>
+
+      <!-- Heading + Small Quote -->
+      <div class="hero-heading-block">
+        <h1 class="hero-main-heading" id="heroHeading">MEHFIL</h1>
+        
+        <!-- Chota Stylish Quote Badge in Heading -->
+        <div class="heading-mini-quote">
+          <span class="quote-mark">❝</span>
+          <span id="heroSubTag">गाने स्किप मत करना, बस एक बार शुरू कर दो... बाक़ी मूड मैं बना दूँगा</span>
+          <span class="quote-mark">❞</span>
+        </div>
+      </div>
+
+      <!-- Generative Soundscapes Mixer -->
+      <div class="ambient-pills-bar" id="ambientPillsBar">
+        <!-- Injected dynamically -->
+      </div>
+
+      <!-- Primary Channel Switcher -->
+      <div class="section-switch-container">
+        <button class="channel-btn active" id="tabChannelNew" onclick="selectChannel('new_songs')">
+          🌟 63+ New Songs & 3 Long-Play Sets
+        </button>
+        <button class="channel-btn" id="tabChannelDevo" onclick="selectChannel('devotional')">
+          🪔 36+ Bhakti & Shoorveer Tracks
+        </button>
+      </div>
+
+      <!-- Action Buttons Row -->
+      <div class="drawer-toggle-wrapper">
+        <button class="btn-open-drawer" onclick="openPlaylistModal()">
+          <span id="drawerBtnLabel">📑 View 63+ New Mehfil Tracks</span>
+        </button>
+        <button class="btn-secondary-chip" onclick="toggleSleepTimer()">
+          <span id="sleepTimerLabel">⏳ Sleep Timer</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Slide 1 Bottom Scroll Indicator -->
+    <div class="slide-scroll-indicator" onclick="scrollToSlide(2)">
+      <span>Rotations & Info ▾</span>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SLIDE 2: THE AUTHENTIC DELUXE SALOON ROTATIONS & DETAILS SLIDE
+       ====================================================================== -->
+  <section class="radio-slide slide-details" id="slide2">
+    
+    <div class="details-inner-card">
+      <!-- Brand Seal Header -->
+      <div class="brand-header-row">
+        <div class="brand-logo-seal" id="brandSealIcon">M</div>
+        <div class="brand-title-text">
+          <h3 id="slide2Title">MEHFIL</h3>
+          <p id="slide2Sub">MEHFIL RADIO</p>
+        </div>
+      </div>
+
+      <!-- Soulful Story / Shayari Card -->
+      <div class="shayari-quote-card">
+        <p class="brand-story-p" id="slide2Story">
+          "हुनर-ए-महफ़िल यही है कि यहाँ गाने स्किप नहीं किए जाते... बस एक बार प्ले दबाकर आँखें मूँद लो, बाक़ी का सारा मूड यह महफ़िल खुद ब खुद बना देगी।"<br>
+          <span style="opacity: 0.8; font-size: 13px; margin-top: 6px; display: block;">
+            63+ असली सुपरहिट गाने और 36 सनातन मंदिर भक्ति व शूरवीर गाथाएँ। Curated with soul by <b>Akarsh Singh</b>.
+          </span>
+        </p>
+      </div>
+
+      <!-- Rotations Grid -->
+      <p class="rotations-section-label">ROTATIONS & CHANNELS</p>
+      <nav class="rotations-grid-box">
+        <span class="rotation-item-link" onclick="selectChannelAndFilter('new_songs', '3-Hour Sets')">📼 3 Long-Play 2-3 Hr Sets</span>
+        <span class="rotation-item-link" onclick="selectChannelAndFilter('devotional', 'Hanuman Ji')">🚩 Hanuman Ji (4 Real Songs)</span>
+        <span class="rotation-item-link" onclick="selectChannelAndFilter('new_songs', 'Romantic')">💖 Romantic & Dard Hits (35+)</span>
+        <span class="rotation-item-link" onclick="selectChannelAndFilter('devotional', 'Shiv Bhakti')">🔱 Mahadev & Shiv Tandav (4 Songs)</span>
+        <span class="rotation-item-link" onclick="selectChannelAndFilter('new_songs', 'Lo-Fi')">☕ Chai Tapri & Lo-Fi (12+)</span>
+        <span class="rotation-item-link" onclick="selectChannelAndFilter('devotional', 'Krishna Ji')">🦚 Shri Krishna & Geeta Updesh (5 Songs)</span>
+        <span class="rotation-item-link" onclick="selectChannelAndFilter('devotional', 'Ram Bhakti')">🏹 Shri Ram & Ramayan Katha (5 Songs)</span>
+        <span class="rotation-item-link" onclick="selectChannelAndFilter('devotional', 'Shoorveer & Katha')">⚔️ Shoorveer & Yoddha (18 Songs)</span>
+      </nav>
+
+      <!-- Action Chips (Spotify, YT Music, LinkedIn) -->
+      <div class="action-chips-row">
+        <!-- LinkedIn Badge -->
+        <a href="https://www.linkedin.com/in/akarsh-singh" target="_blank" rel="noopener noreferrer" class="action-chip-pill" style="border-color: rgba(0, 119, 181, 0.4);">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#0A66C2">
+            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+          </svg>
+          <span>LinkedIn · Akarsh Singh</span>
+        </a>
+
+        <!-- Spotify Badge -->
+        <a href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="action-chip-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#1ED760">
+            <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.12-.899-.48-.12-.421.12-.78.479-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.362 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+          </svg>
+          <span>Spotify</span>
+        </a>
+
+        <!-- YT Music Badge -->
+        <a href="https://music.youtube.com" target="_blank" rel="noopener noreferrer" class="action-chip-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#FF0033">
+            <path d="M12 0C5.376 0 0 5.376 0 12s5.376 12 12 12 12-5.376 12-12S18.624 0 12 0zm0 19.104c-3.924 0-7.104-3.18-7.104-7.104S8.076 4.896 12 4.896s7.104 3.18 7.104 7.104-3.18 7.104-7.104 7.104zm0-13.332c-3.432 0-6.228 2.796-6.228 6.228S8.568 18.228 12 18.228s6.228-2.796 6.228-6.228S15.432 5.772 12 5.772zM9.684 15.54V8.46L15.816 12l-6.132 3.54z"/>
+          </svg>
+          <span>YT Music</span>
+        </a>
+      </div>
+
+      <!-- Legal & Rights -->
+      <p class="details-legal-p">
+        Audio streams are loaded directly from curated high-fidelity source files. All rights stay with the respective artists and labels.
+      </p>
+      <p class="details-creator-p">
+        © 2026 MEHFIL RADIO · CURATED BY <b>AKARSH SINGH</b>
+      </p>
+    </div>
+
+    <!-- Slide 2 Top Scroll Indicator -->
+    <div class="slide-scroll-indicator" onclick="scrollToSlide(1)">
+      <span>▲ Back to Radio</span>
+    </div>
+  </section>
+
+</div>
+
+<!-- PERSISTENT FLOATING CAPSULE PLAYER (Centered at bottom across all slides) -->
+<div class="fixed-bottom-bar">
+  <div class="player-capsule-wrapper">
+    <div class="saloon-glass-capsule">
+      <!-- Circular Spinning Artwork Thumbnail -->
+      <img id="playerAlbumArt" class="capsule-album-thumb" src="https://images.unsplash.com/photo-1518495973542-4542c06a5843?q=80&w=800&auto=format&fit=crop" alt="Album Cover" onclick="openPlaylistModal()">
+      
+      <!-- Track details & Seekbar -->
+      <div class="capsule-track-info">
+        <p class="capsule-title" id="playerTitle" onclick="openPlaylistModal()">Ae Dil Hai Mushkil Title Track</p>
+        <p class="capsule-artist" id="playerArtist">Arijit Singh, Pritam • Mehfil Radio</p>
+        <div class="capsule-progress-row">
+          <input type="range" min="0" max="100" value="0" id="playerSeekRange" class="saloon-range" oninput="onSeekAudio(this.value)">
+          <span class="capsule-time-stamp" id="playerTimeLabel">0:00 / 4:29</span>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="capsule-controls-box">
+        <button type="button" aria-label="Shuffle mode" class="saloon-icon-btn active-shuffle" id="btnShuffle" onclick="toggleShuffle()" title="Shuffle Active: Every session plays in random order" style="color:var(--gold-light);">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line></svg>
+        </button>
+
+        <button type="button" aria-label="Previous track" class="saloon-icon-btn" onclick="playPrevTrack()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5"></line></svg>
+        </button>
+
+        <button type="button" aria-label="Play" class="saloon-play-btn" id="mainPlayBtn" onclick="togglePlayback()">
+          <span id="mainPlayIcon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          </span>
+        </button>
+
+        <button type="button" aria-label="Next track" class="saloon-icon-btn" onclick="playNextTrack()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>
+        </button>
+
+        <!-- Mini Inline Volume Slider (Laptop / Desktop) -->
+        <div class="volume-capsule-ctrl">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--sand); opacity:0.8;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+          <input type="range" min="0" max="100" value="85" class="vol-mini-slider" oninput="setAudioVolume(this.value)">
+        </div>
+      </div>
+    </div>
+
+    <a href="https://www.linkedin.com/in/akarsh-singh" target="_blank" rel="noopener noreferrer" class="footer-micro-contact">
+      Mehfil Radio · Created by Akarsh Singh
+    </a>
+  </div>
+</div>
+
+<!-- Playlist Modal / Drawer Overlay with Search (Bottom-Sheet on Mobile, Center Modal on Laptop) -->
+<div class="modal-backdrop" id="playlistModal" onclick="closeModalOnBackdrop(event)">
+  <div class="drawer-glass-card" onclick="event.stopPropagation()">
+    <div class="mobile-pull-handle"></div>
+
+    <div class="drawer-top-bar">
+      <h3 class="drawer-channel-title" id="drawerTitle">
+        🌟 63+ Real Audio Tracks (New Mehfil)
+      </h3>
+      <button class="btn-close-modal" onclick="closePlaylistModal()">✕</button>
+    </div>
+
+    <!-- Live Search in Modal -->
+    <div class="modal-search-box">
+      <svg class="modal-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="text" id="modalSearchInput" class="modal-search-input" placeholder="Search track, singer, deity or warrior..." oninput="onSearchTracks(this.value)">
+    </div>
+
+    <div class="track-filter-chips" id="drawerFilterChips">
+      <!-- Injected dynamically -->
+    </div>
+
+    <!-- Scrollable Tracklist -->
+    <div class="radio-tracks-list" id="radioTracksList">
+      <!-- Rendered dynamically -->
+    </div>
+  </div>
+</div>
+
+<script>
+// ==========================================================================
+// RADIO DATASET: 63+ REAL AUDIO TRACKS (NEW MEHFIL) + 36 REAL BHAKTI & SHOORVEER TRACKS
+// ==========================================================================
+const RADIO_CHANNELS = {
+  new_songs: {
+    freq: "98.4 FM",
+    dialTag: "TODAY'S TRENDING HITS · 98.4 FM",
+    heading: "MEHFIL",
+    quote: "गाने स्किप मत करना, बस एक बार शुरू कर दो... बाक़ी मूड मैं बना दूँगा",
+    drawerBtn: "📑 View 63+ New Mehfil Tracks",
+    slide2Title: "MEHFIL",
+    slide2Sub: "MEHFIL RADIO",
+    slide2Story: "“हुनर-ए-महफ़िल यही है कि यहाँ गाने स्किप नहीं किए जाते... बस एक बार प्ले दबाकर आँखें मूँद लो, बाक़ी का सारा मूड यह महफ़िल खुद ब खुद बना देगी।”<br><span style='opacity:0.8; font-size:13px; margin-top:6px; display:block;'>63+ असली सुपरहिट गानों और 3 लंबी 2-3 घंटे की नॉन-स्टॉप टेप्स के साथ हर पल एक मीठा सा अहसास। Curated with soul by <b>Akarsh Singh</b>.</span>",
+    ambience: [
+      { id: "rain", label: "🌧️ Rain" },
+      { id: "chai", label: "☕ Chai" },
+      { id: "guitar", label: "🎸 Strings" },
+      { id: "breeze", label: "🍃 Breeze" }
+    ],
+    title: "🌟 63+ Real Audio Tracks (New Mehfil Library)",
+    filters: ["All", "3-Hour Sets", "Romantic", "Lo-Fi", "Soulful", "Trending", "Punjabi"],
+    tracks: [
+      // LONG-PLAY CONTINUOUS MIXTAPE
+      {
+        id: "lp-1",
+        title: "Tape 01: Midnight Romance & Hindi Love (Continuous Mixtape)",
+        artist: "Curated Late Night Hindi Love Hits • Mehfil Radio",
+        category: "3-Hour Sets",
+        duration: "120:00",
+        cover: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=800&auto=format&fit=crop",
+        file: "audio/love-playlist-2026.mp3"
+      },
+
+      // NEWLY ADDED FRESH SUPERHITS (16 TRACKS)
+      { id: "ns-new-1", title: "Aaj Se Teri", artist: "Arijit Singh, Amit Trivedi", category: "Romantic", duration: "5:12", cover: "https://images.unsplash.com/photo-1518495973542-4542c06a5843?q=80&w=800&auto=format&fit=crop", file: "audio/aaj-se-teri-arijit.mp3" },
+      { id: "ns-new-2", title: "Channa Mereya", artist: "Arijit Singh, Pritam", category: "Soulful", duration: "4:49", cover: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=800&auto=format&fit=crop", file: "audio/channa-mereya-arijit.mp3" },
+      { id: "ns-new-3", title: "Dil Ibaadat", artist: "KK, Pritam", category: "Romantic", duration: "5:29", cover: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=800&auto=format&fit=crop", file: "audio/dil-ibaadat-kk.mp3" },
+      { id: "ns-new-4", title: "Tu Jaane Na", artist: "Atif Aslam, Pritam", category: "Romantic", duration: "5:41", cover: "https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=800&auto=format&fit=crop", file: "audio/tu-jaane-na-atif-aslam.mp3" },
+      { id: "ns-new-5", title: "Hale Dil", artist: "Harshit Saxena, Sayeed Quadri", category: "Romantic", duration: "4:48", cover: "https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?q=80&w=800&auto=format&fit=crop", file: "audio/hale-dil-harshit-saxena.mp3" },
+      { id: "ns-new-6", title: "Hum Jee Lenge", artist: "Mustafa Zahid, Roxen Band", category: "Soulful", duration: "4:24", cover: "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?q=80&w=800&auto=format&fit=crop", file: "audio/hum-jee-lenge-mustafa-zahid.mp3" },
+      { id: "ns-new-7", title: "Mann Bharryaa 2.0 (Shershaah)", artist: "B Praak, Jaani", category: "Soulful", duration: "4:50", cover: "https://images.unsplash.com/photo-1514565131-fce0801e5785?q=80&w=800&auto=format&fit=crop", file: "audio/mann-bharryaa-2-bpraak.mp3" },
+      { id: "ns-new-8", title: "Mere Dholna 3.0 (Sonu Nigam Version)", artist: "Sonu Nigam, Pritam, Amaal Mallik", category: "Trending", duration: "6:45", cover: "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?q=80&w=800&auto=format&fit=crop", file: "audio/mere-dholna-3-sonu-nigam.mp3" },
+      { id: "ns-new-9", title: "Aye Khuda", artist: "Rahat Fateh Ali Khan, Salim-Sulaiman", category: "Soulful", duration: "4:43", cover: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=800&auto=format&fit=crop", file: "audio/aye-khuda-rahat-fateh.mp3" },
+      { id: "ns-new-10", title: "Mujhe Peene Do", artist: "Darshan Raval", category: "Romantic", duration: "3:10", cover: "https://images.unsplash.com/photo-1518495973542-4542c06a5843?q=80&w=800&auto=format&fit=crop", file: "audio/mujhe-peene-do-darshan-raval.mp3" },
+      { id: "ns-new-11", title: "O Beliya", artist: "Darshan Raval", category: "Romantic", duration: "3:30", cover: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=800&auto=format&fit=crop", file: "audio/o-beliya-darshan-raval.mp3" },
+      { id: "ns-new-12", title: "Sapna Jahan", artist: "Sonu Nigam, Neeti Mohan, Ajay-Atul", category: "Romantic", duration: "5:41", cover: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=800&auto=format&fit=crop", file: "audio/sapna-jahan-sonu-neeti.mp3" },
+      { id: "ns-new-13", title: "Shiddat Title Track", artist: "Manan Bhardwaj", category: "Romantic", duration: "3:50", cover: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=800&auto=format&fit=crop", file: "audio/shiddat-title-track-manan.mp3" },
+      { id: "ns-new-14", title: "Simroon Tera Naam", artist: "Sachet Tandon, Manan Bhardwaj", category: "Soulful", duration: "4:06", cover: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=800&auto=format&fit=crop", file: "audio/simroon-tera-naam-sachet.mp3" },
+      { id: "ns-new-15", title: "Tere Binaa (Heropanti)", artist: "Mustafa Zahid", category: "Romantic", duration: "3:25", cover: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=800&auto=format&fit=crop", file: "audio/tere-binaa-mustafa-zahid.mp3" },
+      { id: "ns-new-16", title: "Aanewala Pal Janewala Hai", artist: "Kishore Kumar, R.D. Burman", category: "Soulful", duration: "4:38", cover: "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?q=80&w=800&auto=format&fit=crop", file: "audio/aanewala-pal-janewala-hai.mp3" },
+
+      // CLASSIC MEHFIL ESSENTIALS (47 TRACKS)
+      { id: "ns-1", title: "Ae Dil Hai Mushkil Title Track", artist: "Arijit Singh, Pritam", category: "Romantic", duration: "4:29", cover: "https://images.unsplash.com/photo-1518495973542-4542c06a5843?q=80&w=800&auto=format&fit=crop", file: "audio/ae-dil-hai-mushkil.mp3" },
+      { id: "ns-2", title: "Dekhte Dekhte", artist: "Atif Aslam, Rochak Kohli", category: "Romantic", duration: "4:16", cover: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=800&auto=format&fit=crop", file: "audio/dekhte-dekhte.mp3" },
+      { id: "ns-3", title: "Aur Tum Aaye (Slowed + Reverb)", artist: "Sonu Nigam", category: "Lo-Fi", duration: "5:12", cover: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=800&auto=format&fit=crop", file: "audio/aur-tum-aaye-lofi.mp3" },
+      { id: "ns-4", title: "Lambiyan Si Judaiyan", artist: "Arijit Singh, Pritam", category: "Romantic", duration: "3:58", cover: "https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=800&auto=format&fit=crop", file: "audio/lambiyan-si-judaiyan.mp3" },
+      { id: "ns-5", title: "Bhula Dena (Slowed + Reverb Lo-Fi)", artist: "Mustafa Zahid", category: "Lo-Fi", duration: "4:20", cover: "https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?q=80&w=800&auto=format&fit=crop", file: "audio/bhula-dena-lofi.mp3" },
+      { id: "ns-6", title: "Chhod Diya", artist: "Arijit Singh, Kanika Kapoor", category: "Romantic", duration: "4:11", cover: "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?q=80&w=800&auto=format&fit=crop", file: "audio/chhod-diya.mp3" },
+      { id: "ns-7", title: "Deewani Mastani", artist: "Shreya Ghoshal, Sanjay Leela Bhansali", category: "Soulful", duration: "5:40", cover: "https://images.unsplash.com/photo-1514565131-fce0801e5785?q=80&w=800&auto=format&fit=crop", file: "audio/deewani-mastani.mp3" },
+      { id: "ns-8", title: "Dil (Raghav's Version)", artist: "Raghav Chaitanya, Kaushik-Guddu", category: "Romantic", duration: "4:05", cover: "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?q=80&w=800&auto=format&fit=crop", file: "audio/dil-raghav-version.mp3" },
+      { id: "ns-9", title: "Dil Meri Na Sune", artist: "Atif Aslam, Himesh Reshammiya", category: "Romantic", duration: "3:48", cover: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=800&auto=format&fit=crop", file: "audio/dil-meri-na-sune.mp3" },
+      { id: "ns-10", title: "Dost Banke", artist: "Rahat Fateh Ali Khan, Gurnazar", category: "Soulful", duration: "4:32", cover: "https://images.unsplash.com/photo-1518495973542-4542c06a5843?q=80&w=800&auto=format&fit=crop", file: "audio/dost-banke.mp3" },
+      { id: "ns-11", title: "Ehsaas", artist: "Sheera Jasvir", category: "Punjabi", duration: "5:15", cover: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=800&auto=format&fit=crop", file: "audio/ehsaas-sheera-jasvir.mp3" },
+      { id: "ns-12", title: "Koi Aaye Na Rabba", artist: "B Praak, Rochak Kohli", category: "Soulful", duration: "4:02", cover: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=800&auto=format&fit=crop", file: "audio/koi-aaye-na-rabba.mp3" },
+      { id: "ns-13", title: "Hasi Ban Gaye", artist: "Ami Mishra", category: "Romantic", duration: "3:45", cover: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=800&auto=format&fit=crop", file: "audio/hasi-ban-gaye.mp3" },
+      { id: "ns-14", title: "Hass Hass", artist: "Diljit Dosanjh, Sia", category: "Trending", duration: "3:10", cover: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=800&auto=format&fit=crop", file: "audio/hass-hass-diljit-sia.mp3" },
+      { id: "ns-15", title: "Tabah (Remix)", artist: "Mohit Chauhan, Sajid-Wajid", category: "Trending", duration: "4:30", cover: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=800&auto=format&fit=crop", file: "audio/tabah-remix-mohit-chauhan.mp3" },
+      { id: "ns-16", title: "Humsafar", artist: "Akhil Sachdeva, Mansheel Gujral", category: "Romantic", duration: "4:28", cover: "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?q=80&w=800&auto=format&fit=crop", file: "audio/humsafar-akhil-sachdeva.mp3" },
+      { id: "ns-17", title: "Ishq Tumhara", artist: "Altaaf Sayyed", category: "Romantic", duration: "4:14", cover: "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?q=80&w=800&auto=format&fit=crop", file: "audio/ishq-tumhara.mp3" },
+      { id: "ns-18", title: "Jitni Dafa", artist: "Yasser Desai, Jeet Gannguli", category: "Romantic", duration: "3:38", cover: "https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?q=80&w=800&auto=format&fit=crop", file: "audio/jitni-dafa.mp3" },
+      { id: "ns-19", title: "Kaash", artist: "Gulam Jugni", category: "Soulful", duration: "4:45", cover: "https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=800&auto=format&fit=crop", file: "audio/kaash-gulam-jugni.mp3" },
+      { id: "ns-20", title: "Kahi Ban Kar Hawa", artist: "Ashiwini Bhardwaj", category: "Romantic", duration: "4:50", cover: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=800&auto=format&fit=crop", file: "audio/kahi-ban-kar-hawa.mp3" },
+      { id: "ns-21", title: "Khudgarz Mohabbat", artist: "Kaur B", category: "Punjabi", duration: "3:52", cover: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=800&auto=format&fit=crop", file: "audio/khudgarz-mohabbat.mp3" },
+      { id: "ns-22", title: "Khulke Jeene Ka (Slowed + Reverb)", artist: "Arijit Singh, Shashaa Tirupati", category: "Lo-Fi", duration: "4:35", cover: "https://images.unsplash.com/photo-1518495973542-4542c06a5843?q=80&w=800&auto=format&fit=crop", file: "audio/khulke-jeene-ka-lofi.mp3" },
+      { id: "ns-23", title: "Kitne They Khwaab Dekhe", artist: "Hello Movie", category: "Soulful", duration: "4:15", cover: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=800&auto=format&fit=crop", file: "audio/kitne-they-khwaab-dekhe.mp3" },
+      { id: "ns-24", title: "Kyun Main Jaagoon", artist: "Shafqat Amanat Ali", category: "Soulful", duration: "5:45", cover: "https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?q=80&w=800&auto=format&fit=crop", file: "audio/kyun-main-jaagoon.mp3" },
+      { id: "ns-25", title: "Rukh Zindagi Ne Mod Liya", artist: "Rochak Kohli, Anand Raj Anand", category: "Soulful", duration: "4:10", cover: "https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=800&auto=format&fit=crop", file: "audio/rukh-zindagi-ne-mod-liya.mp3" },
+      { id: "ns-26", title: "Maheroo Maheroo", artist: "Shreya Ghoshal, Darshan Rathod", category: "Romantic", duration: "4:22", cover: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=800&auto=format&fit=crop", file: "audio/maheroo-maheroo.mp3" },
+      { id: "ns-27", title: "Main Agar Kahoon (Slowed + Reverb)", artist: "Sonu Nigam, Shreya Ghoshal", category: "Lo-Fi", duration: "5:30", cover: "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?q=80&w=800&auto=format&fit=crop", file: "audio/main-agar-kahoon-lofi.mp3" },
+      { id: "ns-28", title: "Mann Jaage", artist: "Shahid Mallya, Raghav Sachar", category: "Soulful", duration: "4:40", cover: "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?q=80&w=800&auto=format&fit=crop", file: "audio/mann-jaage-raghav-sachar.mp3" },
+      { id: "ns-29", title: "Raja Rani", artist: "Ninja", category: "Punjabi", duration: "3:40", cover: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=800&auto=format&fit=crop", file: "audio/raja-rani-ninja.mp3" },
+      { id: "ns-30", title: "Pehli Dafa", artist: "Satyajeet Jena", category: "Romantic", duration: "4:00", cover: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=800&auto=format&fit=crop", file: "audio/pehli-dafa-satyajeet.mp3" },
+      { id: "ns-31", title: "Piya Aaye Na", artist: "KK, Tulsi Kumar, Jeet Gannguli", category: "Romantic", duration: "4:46", cover: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=800&auto=format&fit=crop", file: "audio/piya-aaye-na.mp3" },
+      { id: "ns-32", title: "Zaroori Tha", artist: "Rahat Fateh Ali Khan", category: "Soulful", duration: "5:18", cover: "https://images.unsplash.com/photo-1518495973542-4542c06a5843?q=80&w=800&auto=format&fit=crop", file: "audio/zaroori-tha-rahat.mp3" },
+      { id: "ns-33", title: "Raste Chal Diye", artist: "Sargam Yaduvanshi", category: "Soulful", duration: "3:55", cover: "https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?q=80&w=800&auto=format&fit=crop", file: "audio/raste-chal-diye.mp3" },
+      { id: "ns-34", title: "Saiyaara", artist: "Mohit Chauhan, Tarannum Malik, Sohail Sen", category: "Romantic", duration: "4:13", cover: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=800&auto=format&fit=crop", file: "audio/saiyaara-mohit-chauhan.mp3" },
+      { id: "ns-35", title: "Sunn Le Zara", artist: "Arnab Dutta, Harish Sagane", category: "Romantic", duration: "4:25", cover: "https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=800&auto=format&fit=crop", file: "audio/sunn-le-zara.mp3" },
+      { id: "ns-36", title: "Tere Hawaale", artist: "Arijit Singh, Shilpa Rao, Pritam", category: "Romantic", duration: "5:50", cover: "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?q=80&w=800&auto=format&fit=crop", file: "audio/tere-hawaale.mp3" },
+      { id: "ns-37", title: "Tu Hi Hai Aashiqui", artist: "Arijit Singh, Palak Muchhal", category: "Romantic", duration: "5:10", cover: "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?q=80&w=800&auto=format&fit=crop", file: "audio/tu-hi-hai-aashiqui.mp3" },
+      { id: "ns-38", title: "Tu Hi Haqeeqat (Slowed + Reverb)", artist: "Javed Ali, Pritam", category: "Lo-Fi", duration: "5:15", cover: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=800&auto=format&fit=crop", file: "audio/tu-hi-haqeeqat-lofi.mp3" },
+      { id: "ns-39", title: "Tu Milta Hai Mujhe", artist: "Raj Barman, Rashid Khan", category: "Romantic", duration: "4:08", cover: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=800&auto=format&fit=crop", file: "audio/tu-milta-hai-mujhe.mp3" },
+      { id: "ns-40", title: "Tu Soch Nahi Sakda (Slowed + Reverb)", artist: "Mannat Noor", category: "Lo-Fi", duration: "4:30", cover: "https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?q=80&w=800&auto=format&fit=crop", file: "audio/tu-soch-nahi-sakda-lofi.mp3" },
+      { id: "ns-41", title: "Ik Yaad Purani", artist: "Tulsi Kumar, Jashan Singh", category: "Romantic", duration: "4:20", cover: "https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=800&auto=format&fit=crop", file: "audio/ik-yaad-purani.mp3" },
+      { id: "ns-42", title: "Tum Hi Ho", artist: "Arijit Singh, Mithoon", category: "Romantic", duration: "4:22", cover: "https://images.unsplash.com/photo-1518495973542-4542c06a5843?q=80&w=800&auto=format&fit=crop", file: "audio/tum-hi-ho.mp3" },
+      { id: "ns-43", title: "Uska Hi Banana", artist: "Arijit Singh, Chirantan Bhatt", category: "Romantic", duration: "5:27", cover: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=800&auto=format&fit=crop", file: "audio/uska-hi-banana.mp3" },
+      { id: "ns-44", title: "Wada Raha Pyar Se Pyar Ka", artist: "Arnab Chakraborty, Shreya Ghoshal", category: "Romantic", duration: "4:40", cover: "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?q=80&w=800&auto=format&fit=crop", file: "audio/wada-raha-khakee.mp3" },
+      { id: "ns-45", title: "Wakh Ho Jana (Slowed + Reverb)", artist: "Gurnam Bhullar", category: "Lo-Fi", duration: "4:15", cover: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=800&auto=format&fit=crop", file: "audio/wakh-ho-jana-lofi.mp3" },
+      { id: "ns-46", title: "Zaroorat", artist: "Mustafa Zahid, Mithoon", category: "Romantic", duration: "6:08", cover: "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?q=80&w=800&auto=format&fit=crop", file: "audio/zaroorat-mustafa-zahid.mp3" },
+      { id: "ns-47", title: "Oh Humsafar", artist: "Neha Kakkar, Tony Kakkar", category: "Romantic", duration: "4:10", cover: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=800&auto=format&fit=crop", file: "audio/oh-humsafar-neha-tony.mp3" }
+    ]
+  },
+  devotional: {
+    freq: "108.0 FM",
+    dialTag: "🕉️ SACRED TEMPLE & SHOORVEER · 108.0 FM",
+    heading: "🕉️ भक्ति MEHFIL",
+    quote: "मन को शांत कर, ईश्वर के ध्यान में लीन हो जाओ... हर पीड़ा यह पावन नाम हर लेगा",
+    drawerBtn: "🪔 View 36+ Bhakti & Shoorveer Tracks",
+    slide2Title: "भक्ति महफ़िल",
+    slide2Sub: "BHAKTI & SHOORVEER MEHFIL",
+    slide2Story: "“जहाँ सुर, साधना और शौर्य मिल जाएँ, वही सच्ची महफ़िल है... प्रभु के चरणों में समर्पित 36 असली भक्ति, कथा व शूरवीर गाथाएँ।”<br><span style='opacity:0.8; font-size:13px; margin-top:6px; display:block;'>श्री हनुमान जी, महादेव, श्री कृष्ण, श्री राम व शूरवीर गाथाएँ। Curated with soul by <b>Akarsh Singh</b>.</span>",
+    ambience: [
+      { id: "bell", label: "🔔 Mandir Ghanti" },
+      { id: "om", label: "🕉️ 108Hz Om" },
+      { id: "ganga", label: "🌊 Ganga Waves" },
+      { id: "sitar", label: "🪔 Tanpura" }
+    ],
+    title: "🪔 36 Real Bhakti & Shoorveer Tracks",
+    filters: ["All", "Hanuman Ji", "Shiv Bhakti", "Krishna Ji", "Ram Bhakti", "Shoorveer & Katha"],
+    tracks: [
+      // DEVOTION SPECIAL (NEWLY ADDED)
+      { id: "dv-special-1", title: "Devotion Special (पावन भक्ति)", artist: "Special Devotional Track • Mehfil Radio", category: "Shoorveer & Katha", duration: "4:48", cover: "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?q=80&w=800&auto=format&fit=crop", file: "audio_bhakti/devotion-bhakti-special.mp3" },
+
+      // HANUMAN JI
+      { id: "dv-1", title: "Jai Bajrangi (The Infinite Legacy)", artist: "Devotional Chants & Epic Beats", category: "Hanuman Ji", duration: "11:04", cover: "https://images.unsplash.com/photo-1609358905581-e5382c16c683?q=80&w=800&auto=format&fit=crop", file: "audio_bhakti/jai-bajrangi-infinite-legacy.mp3" },
+      { id: "dv-2", title: "Rambhakt Hanuman (रामभक्त हनुमान)", artist: "Raanjha • Bhakti Rap", category: "Hanuman Ji", duration: "3:31", cover: "https://images.unsplash.com/photo-1609358905581-e5382c16c683?q=80&w=800&auto=format&fit=crop", file: "audio_bhakti/rambhakt-hanuman-raanjha.mp3" },
+      { id: "dv-3", title: "Ramdoot Hanuman (लंका दहन)", artist: "Raanjha • Ramayan Katha", category: "Hanuman Ji", duration: "4:12", cover: "https://images.unsplash.com/photo-1609358905581-e5382c16c683?q=80&w=800&auto=format&fit=crop", file: "audio_bhakti/ramdoot-hanuman-lanka-dahan-raanjha.mp3" },
+      { id: "dv-4", title: "Sankatmochan Hanuman (संजीवनी बूटी)", artist: "Raanjha • Ramayan Katha", category: "Hanuman Ji", duration: "4:35", cover: "https://images.unsplash.com/photo-1609358905581-e5382c16c683?q=80&w=800&auto=format&fit=crop", file: "audio_bhakti/sankatmochan-hanuman-sanjeevani-raanjha.mp3" },
+
+      // SHIV BHAKTI
+      { id: "dv-5", title: "Jatajoot (जटाजूट - हर हर महादेव)", artist: "Narci, Abhilipsa Panda", category: "Shiv Bhakti", duration: "4:14", cover: "https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?q=80&w=800&auto=format&fit=crop", file: "audio_bhakti/jatajoot-narci-abhilipsa.mp3" },
+      { id: "dv-6", title: "Kailashpati (कैलाशपति महादेव)", artist: "Raanjha, Lucky • Mahashivratri", category: "Shiv Bhakti", duration: "3:33", cover: "https://images.unsplash.com/photo-1605649487212-47bdab064df7?q=80&w=800&auto=format&fit=crop", file: "audio_bhakti/kailashpati-mahadev-raanjha.mp3" },
+      { id: "dv-7", title: "Kaun Mahadev (कौन महादेव - ॐ नमः शिवाय)", artist: "Raanjha, Lucky", category: "Shiv Bhakti", duration: "4:06", cover: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=800&auto=format&fit=crop", file: "audio_bhakti/kaun-mahadev-raanjha.mp3" },
+      { id: "dv-8", title: "Mahakaal (महाकाल ॐ नमः शिवाय)", artist: "Raanjha, Lucky • Rudra Chants", category: "Shiv Bhakti", duration: "4:18", cover: "https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?q=80&w=800&auto=format&fit=crop", file: "audio_bhakti/mahakaal-om-namah-shivay-raanjha.mp3" },
+
+      // KRISHNA JI & MAHABHARAT
+      { id: "dv-9", title: "Shri Krishna Geeta Updesh (संपूर्ण गीता ज्ञान)", artist: "Raanjha ft. Saurabh, Ankit", category: "Krishna Ji", duration: "13:18", cover: "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?q=80&w=800&auto=format&fit=crop", file: "audio_bhakti/geeta-updesh-shri-krishna-raanjha.mp3" },
+      { id: "dv-10", title: "Krishna Sudama (अरे द्वारपालों)", artist: "Raanjha, Lucky", category: "Krishna Ji", duration: "6:33", cover: "https://images.unsplash.com/photo-1578632767115-351597cf2477?q=80&w=800&auto=format&fit=crop", file: "audio_bhakti/krishna-sudama-raanjha.mp3" },
+      { id: "dv-11", title: "Krishnleela (श्री कृष्ण लीला)", artist: "Raanjha • Mahabharat Rap", category: "Krishna Ji", duration: "3:59", cover: "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?q=80&w=800&auto=format&fit=crop", file: "audio_bhakti/krishnleela-raanjha.mp3" },
+      { id: "dv-12", title: "Parmeshwar (श्री कृष्ण अर्जुन - गीता ज्ञान)", artist: "Raanjha • Geeta Gyan", category: "Krishna Ji", duration: "5:00", cover: "https://images.unsplash.com/photo-1578632767115-351597cf2477?q=80&w=800&auto=format&fit=crop", file: "audio_bhakti/parmeshwar-krishna-arjun-raanjha.mp3" },
+      { id: "dv-13", title: "Vastraharan (महाभारत द्रौपदी चीरहरण)", artist: "Raanjha • Mahabharat Katha", category: "Krishna Ji", duration: "7:09", cover: "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?q=80&w=800&auto=format&fit=crop", file: "audio_bhakti/vastraharan-mahabharat-raanjha.mp3" },
+
+      // RAM BHAKTI & RAMAYAN KATHA
+      { id: "dv-14", title: "Angad Lalkaar (अंगद ललकार)", artist: "Narci, Abhilipsa Panda, Myaan Kashyap", category: "Ram Bhakti", duration: "5:45", cover: "https://images.unsplash.com/photo-1599839575945-a9e5af0c3fa5?q=80&w=800&auto=format&fit=crop", file: "audio_bhakti/angad-lalkaar-narci.mp3" },
+      { id: "dv-15", title: "Angad Ravan Samvad (अंगद रावण संवाद)", artist: "Raanjha • Ramayan Katha", category: "Ram Bhakti", duration: "3:56", cover: "https://images.unsplash.com/photo-1599839575945-a9e5af0c3fa5?q=80&w=800&auto=format&fit=crop", file: "audio_bhakti/angad-ravan-samvad-raanjha.mp3" },
+      { id: "dv-16", title: "Lakshman Parshuram Samvad", artist: "Raanjha • Ramayan Katha", category: "Ram Bhakti", duration: "6:11", cover: "https://images.unsplash.com/photo-1599839575945-a9e5af0c3fa5?q=80&w=800&auto=format&fit=crop", file: "audio_bhakti/lakshman-parshuram-samvad-raanjha.mp3" },
+      { id: "dv-17", title: "Ram Ravan Maha-Yuddh (राम रावण युद्ध)", artist: "Raanjha • Ramayan Rap", category: "Ram Bhakti", duration: "6:22", cover: "https://images.unsplash.com/photo-1599839575945-a9e5af0c3fa5?q=80&w=800&auto=format&fit=crop", file: "audio_bhakti/ram-ravan-yuddh-raanjha.mp3" },
+      { id: "dv-18", title: "Wahi Bali Hu Mai (वही बाली हूँ मैं)", artist: "Ravan • Epic Sanatan Rap", category: "Ram Bhakti", duration: "3:01", cover: "https://images.unsplash.com/photo-1599839575945-a9e5af0c3fa5?q=80&w=800&auto=format&fit=crop", file: "audio_bhakti/wahi-bali-hu-mai.mp3" },
+
+      // SHOORVEER & SANATAN YODDHA
+      { id: "dv-19", title: "Shoorveer Maharana Pratap (भाग १)", artist: "Trouper Records • Rapperiya Baalam", category: "Shoorveer & Katha", duration: "4:11", cover: "https://images.unsplash.com/photo-1584448141569-69f342da535c?q=80&w=800&auto=format&fit=crop", file: "audio_bhakti/shoorveer-maharana-pratap-trouper.mp3" },
+      { id: "dv-20", title: "Shoorveer Maharana Pratap (शूरवीर)", artist: "Rapperiya Baalam, Jagirdar RV", category: "Shoorveer & Katha", duration: "3:38", cover: "https://images.unsplash.com/photo-1584448141569-69f342da535c?q=80&w=800&auto=format&fit=crop", file: "audio_bhakti/shoorveer-maharana-pratap-baalam.mp3" },
+      { id: "dv-21", title: "Shoorveer II (सम्राट पृथ्वीराज चौहान)", artist: "Rapperiya Baalam, Jagirdar RV", category: "Shoorveer & Katha", duration: "3:27", cover: "https://images.unsplash.com/photo-1584448141569-69f342da535c?q=80&w=800&auto=format&fit=crop", file: "audio_bhakti/shoorveer-2-prithviraj-baalam.mp3" },
+      { id: "dv-22", title: "Shoorveer 3 (वीर बर्बरीक / खाटू श्याम)", artist: "Rapperiya Baalam ft. Shambho", category: "Shoorveer & Katha", duration: "3:32", cover: "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?q=80&w=800&auto=format&fit=crop", file: "audio_bhakti/shoorveer-3-khatushyam-baalam.mp3" },
+      { id: "dv-23", title: "Shoorveer Rana Sanga (राणा सांगा)", artist: "Rapperiya Baalam, Rajneesh Jaipuri", category: "Shoorveer & Katha", duration: "4:01", cover: "https://images.unsplash.com/photo-1584448141569-69f342da535c?q=80&w=800&auto=format&fit=crop", file: "audio_bhakti/shoorveer-rana-sanga-baalam.mp3" },
+      { id: "dv-24", title: "Shoorveer Abhimanyu (शूरवीर अभिमन्यु)", artist: "Raanjha • Mahabharat Rap", category: "Shoorveer & Katha", duration: "4:50", cover: "https://images.unsplash.com/photo-1578632767115-351597cf2477?q=80&w=800&auto=format&fit=crop", file: "audio_bhakti/abhimanyu-shoorveer-raanjha.mp3" },
+      { id: "dv-25", title: "Wahi Abhimanyu Hu Mai (वही अभिमन्यु हूँ मैं)", artist: "Ravan • Red Sky Records", category: "Shoorveer & Katha", duration: "6:12", cover: "https://images.unsplash.com/photo-1578632767115-351597cf2477?q=80&w=800&auto=format&fit=crop", file: "audio_bhakti/wahi-abhimanyu-hu-mai.mp3" },
+      { id: "dv-26", title: "Shoorveer Arjun (शूरवीर अर्जुन)", artist: "Raanjha • Mahabharat Rap", category: "Shoorveer & Katha", duration: "4:32", cover: "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?q=80&w=800&auto=format&fit=crop", file: "audio_bhakti/arjun-shoorveer-raanjha.mp3" },
+      { id: "dv-27", title: "Sooryaputra Karn (सूर्यपुत्र दानवीर कर्ण)", artist: "Raanjha • Mahabharat Rap", category: "Shoorveer & Katha", duration: "5:51", cover: "https://images.unsplash.com/photo-1584448141569-69f342da535c?q=80&w=800&auto=format&fit=crop", file: "audio_bhakti/sooryaputra-karn-raanjha.mp3" },
+      { id: "dv-28", title: "Wahi Karn Hu Mai (वही कर्ण हूँ मैं)", artist: "Ravan • Epic Rap", category: "Shoorveer & Katha", duration: "6:18", cover: "https://images.unsplash.com/photo-1584448141569-69f342da535c?q=80&w=800&auto=format&fit=crop", file: "audio_bhakti/wahi-karn-hu-mai.mp3" },
+      { id: "dv-29", title: "Sangharsh (दानवीर कर्ण)", artist: "LUCKE, Prod. by CJCHIRAAG", category: "Shoorveer & Katha", duration: "3:20", cover: "https://images.unsplash.com/photo-1584448141569-69f342da535c?q=80&w=800&auto=format&fit=crop", file: "audio_bhakti/sangharsh-daanveer-karn-lucke.mp3" },
+      { id: "dv-30", title: "Mahavatar Narsingh (नृसिंह अवतार)", artist: "Raanjha • Sanatan Rap", category: "Shoorveer & Katha", duration: "4:24", cover: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=800&auto=format&fit=crop", file: "audio_bhakti/mahavatar-narsingh-raanjha.mp3" },
+      { id: "dv-31", title: "Bhagwan Parshuram (भगवान परशुराम)", artist: "Raanjha • Ramayan Energetic Rap", category: "Shoorveer & Katha", duration: "4:47", cover: "https://images.unsplash.com/photo-1599839575945-a9e5af0c3fa5?q=80&w=800&auto=format&fit=crop", file: "audio_bhakti/parshuram-energetic-raanjha.mp3" },
+      { id: "dv-32", title: "Shaheed Bhagat Singh (क्रांतिवीर)", artist: "Raanjha, Mir Zulfiqar", category: "Shoorveer & Katha", duration: "4:49", cover: "https://images.unsplash.com/photo-1584448141569-69f342da535c?q=80&w=800&auto=format&fit=crop", file: "audio_bhakti/bhagat-singh-kraantiveer.mp3" },
+      { id: "dv-33", title: "Krantiveer (क्रांतिवीर भाग १)", artist: "Rapperiya Baalam, Jagirdar RV", category: "Shoorveer & Katha", duration: "5:24", cover: "https://images.unsplash.com/photo-1584448141569-69f342da535c?q=80&w=800&auto=format&fit=crop", file: "audio_bhakti/krantiveer-rapperiya-baalam.mp3" },
+      { id: "dv-34", title: "Kalyug Ka Manav (कलयुग का मानव)", artist: "LUCKE", category: "Shoorveer & Katha", duration: "3:59", cover: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=800&auto=format&fit=crop", file: "audio_bhakti/kalyug-ka-manav-lucke.mp3" },
+      { id: "dv-35", title: "Duvidha (दुविधा)", artist: "LUCKE", category: "Shoorveer & Katha", duration: "3:03", cover: "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?q=80&w=800&auto=format&fit=crop", file: "audio_bhakti/duvidha-lucke.mp3" }
+    ]
+  }
+};
+
+// State
+let activeChannelKey = 'new_songs';
+let activeFilter = 'All';
+let currentSearchQuery = '';
+let currentTrackIdx = 0;
+let isRadioPlaying = false;
+let sleepTimerMinutes = 0;
+let sleepTimerTimeout = null;
+
+// Smart Random Shuffle State (Every session & switch is uniquely randomized)
+let isShuffleEnabled = true;
+let shuffledOrder = [];
+let shufflePointer = 0;
+
+const radioAudio = new Audio();
+radioAudio.volume = 0.85;
+
+// Web Audio API for Ambient sounds & Radio Static FX
+let webAudioCtx = null;
+let activeAmbientNode = null;
+let currentAmbientType = null;
+
+// DOM Elements
+const elPlayerArt = document.getElementById('playerAlbumArt');
+const elPlayerTitle = document.getElementById('playerTitle');
+const elPlayerArtist = document.getElementById('playerArtist');
+const elPlayIcon = document.getElementById('mainPlayIcon');
+const elSeekRange = document.getElementById('playerSeekRange');
+const elTimeLabel = document.getElementById('playerTimeLabel');
+
+const elHeroHeading = document.getElementById('heroHeading');
+const elHeroSubTag = document.getElementById('heroSubTag');
+const elTunerDialText = document.getElementById('tunerDialText');
+const elStationFreq = document.getElementById('stationFreqBadge');
+const elDrawerBtnLabel = document.getElementById('drawerBtnLabel');
+const elAmbientPillsBar = document.getElementById('ambientPillsBar');
+
+const elDrawerTitle = document.getElementById('drawerTitle');
+const elDrawerChips = document.getElementById('drawerFilterChips');
+const elRadioTracks = document.getElementById('radioTracksList');
+const elPlaylistModal = document.getElementById('playlistModal');
+
+const elTabNew = document.getElementById('tabChannelNew');
+const elTabDevo = document.getElementById('tabChannelDevo');
+const elChipNew = document.getElementById('chipNewSongs');
+const elChipDevo = document.getElementById('chipDevo');
+
+const elSlide2Title = document.getElementById('slide2Title');
+const elSlide2Sub = document.getElementById('slide2Sub');
+const elSlide2Story = document.getElementById('slide2Story');
+const elBrandSeal = document.getElementById('brandSealIcon');
+
+const bgStreet = document.getElementById('bgStreet');
+const bgTemple = document.getElementById('bgTemple');
+
+function shuffleArray(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function rebuildShuffleQueue(preserveCurrent = false, autoPlay = false) {
+  const list = getCurrentTrackList();
+  if (list.length === 0) return;
+
+  const indices = Array.from({ length: list.length }, (_, i) => i);
+  if (isShuffleEnabled) {
+    shuffledOrder = shuffleArray(indices);
+  } else {
+    shuffledOrder = indices;
+  }
+
+  if (preserveCurrent && currentTrackIdx >= 0 && currentTrackIdx < list.length) {
+    shufflePointer = shuffledOrder.indexOf(currentTrackIdx);
+    if (shufflePointer === -1) {
+      shufflePointer = 0;
+      currentTrackIdx = shuffledOrder[0];
+    }
+  } else {
+    shufflePointer = 0;
+    currentTrackIdx = shuffledOrder[0];
+    tuneInTrack(list[currentTrackIdx], autoPlay);
+  }
+}
+
+function toggleShuffle() {
+  isShuffleEnabled = !isShuffleEnabled;
+  const btn = document.getElementById('btnShuffle');
+  if (btn) {
+    if (isShuffleEnabled) {
+      btn.style.color = 'var(--gold-light)';
+      btn.style.opacity = '1';
+      btn.title = 'Shuffle Active: Playing in random order';
+    } else {
+      btn.style.color = 'var(--sand-dim)';
+      btn.style.opacity = '0.55';
+      btn.title = 'Shuffle Off: Playing in sequential order';
+    }
+  }
+  rebuildShuffleQueue(true, isRadioPlaying);
+}
+
+function initRadio() {
+  initParticles();
+  renderAmbiencePills();
+  renderFilterChips();
+  renderTracksList();
+  rebuildShuffleQueue(false, false);
+
+  // Audio timeline listeners
+  radioAudio.addEventListener('timeupdate', () => {
+    if (!isNaN(radioAudio.duration)) {
+      const prog = (radioAudio.currentTime / radioAudio.duration) * 100;
+      elSeekRange.value = prog || 0;
+      elTimeLabel.textContent = `${formatTime(radioAudio.currentTime)} / ${formatTime(radioAudio.duration)}`;
+    }
+  });
+
+  radioAudio.addEventListener('ended', () => {
+    playNextTrack();
+  });
+
+  // Live listeners simulation
+  setInterval(() => {
+    const base = 1460 + Math.floor(Math.random() * 40);
+    document.getElementById('liveCountText').textContent = base.toLocaleString();
+  }, 4000);
+}
+
+function scrollToSlide(slideNum) {
+  const el = document.getElementById(`slide${slideNum}`);
+  if (el) el.scrollIntoView({ behavior: 'smooth' });
+}
+
+// Particle System
+function initParticles() {
+  const canvas = document.getElementById('particlesCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let w = canvas.width = window.innerWidth;
+  let h = canvas.height = window.innerHeight;
+
+  window.addEventListener('resize', () => {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  });
+
+  const particles = Array.from({ length: 35 }, () => ({
+    x: Math.random() * w,
+    y: Math.random() * h,
+    size: Math.random() * 2.2 + 0.8,
+    speedY: Math.random() * 0.35 + 0.15,
+    speedX: (Math.random() - 0.5) * 0.2,
+    opacity: Math.random() * 0.5 + 0.2
+  }));
+
+  function render() {
+    ctx.clearRect(0, 0, w, h);
+    const isDevo = (activeChannelKey === 'devotional');
+    particles.forEach(p => {
+      p.y -= p.speedY;
+      p.x += p.speedX;
+      if (p.y < 0) { p.y = h; p.x = Math.random() * w; }
+      ctx.fillStyle = isDevo ? `rgba(255, 183, 77, ${p.opacity})` : `rgba(252, 228, 156, ${p.opacity})`;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    requestAnimationFrame(render);
+  }
+  render();
+}
+
+function selectChannel(key) {
+  if (activeChannelKey !== key) {
+    playTunerStaticSound();
+    stopAmbience();
+  }
+
+  activeChannelKey = key;
+  activeFilter = 'All';
+  currentSearchQuery = '';
+  currentTrackIdx = 0;
+  const searchEl = document.getElementById('modalSearchInput');
+  if (searchEl) searchEl.value = '';
+
+  const cfg = RADIO_CHANNELS[key];
+
+  if (key === 'devotional') {
+    document.body.className = 'mode-devotional';
+    bgTemple.classList.add('active');
+    bgStreet.classList.remove('active');
+
+    elTabDevo.classList.add('active');
+    elTabNew.classList.remove('active');
+    if (elChipDevo) elChipDevo.classList.add('active');
+    if (elChipNew) elChipNew.classList.remove('active');
+    elStationFreq.innerHTML = '<span>🕉️ 108.0 FM</span>';
+    elBrandSeal.textContent = '🕉️';
+  } else {
+    document.body.className = 'mode-new-songs';
+    bgStreet.classList.add('active');
+    bgTemple.classList.remove('active');
+
+    elTabNew.classList.add('active');
+    elTabDevo.classList.remove('active');
+    if (elChipNew) elChipNew.classList.add('active');
+    if (elChipDevo) elChipDevo.classList.remove('active');
+    elStationFreq.innerHTML = '<span>📻 98.4 FM</span>';
+    elBrandSeal.textContent = 'M';
+  }
+
+  // Update typography & Slide 2 text
+  elHeroHeading.textContent = cfg.heading;
+  elHeroSubTag.textContent = cfg.quote;
+  elTunerDialText.textContent = cfg.dialTag;
+  elDrawerBtnLabel.textContent = cfg.drawerBtn;
+  elDrawerTitle.textContent = cfg.title;
+
+  elSlide2Title.textContent = cfg.slide2Title;
+  elSlide2Sub.textContent = cfg.slide2Sub;
+  elSlide2Story.innerHTML = cfg.slide2Story;
+
+  renderAmbiencePills();
+  renderFilterChips();
+  renderTracksList();
+
+  rebuildShuffleQueue(false, isRadioPlaying);
+}
+
+function selectChannelAndFilter(channelKey, filterName) {
+  selectChannel(channelKey);
+  setFilter(filterName);
+  openPlaylistModal();
+}
+
+function renderAmbiencePills() {
+  const ambList = RADIO_CHANNELS[activeChannelKey].ambience;
+  elAmbientPillsBar.innerHTML = ambList.map(amb => `
+    <button class="ambient-chip-btn ${currentAmbientType === amb.id ? 'active' : ''}" id="amb_${amb.id}" onclick="toggleAmbience('${amb.id}')">
+      ${amb.label}
+    </button>
+  `).join('');
+}
+
+function renderFilterChips() {
+  const filters = RADIO_CHANNELS[activeChannelKey].filters;
+  elDrawerChips.innerHTML = filters.map(f => `
+    <button class="mini-chip ${activeFilter === f ? 'active' : ''}" onclick="setFilter('${f}')">
+      ${f}
+    </button>
+  `).join('');
+}
+
+function setFilter(f) {
+  activeFilter = f;
+  renderFilterChips();
+  renderTracksList();
+  rebuildShuffleQueue(false, isRadioPlaying);
+}
+
+function onSearchTracks(val) {
+  currentSearchQuery = val.toLowerCase().trim();
+  renderTracksList();
+  rebuildShuffleQueue(false, isRadioPlaying);
+}
+
+function getCurrentTrackList() {
+  let list = RADIO_CHANNELS[activeChannelKey].tracks;
+  if (activeFilter !== 'All') {
+    list = list.filter(t => t.category === activeFilter);
+  }
+  if (currentSearchQuery) {
+    list = list.filter(t => 
+      t.title.toLowerCase().includes(currentSearchQuery) || 
+      t.artist.toLowerCase().includes(currentSearchQuery) ||
+      t.category.toLowerCase().includes(currentSearchQuery)
+    );
+  }
+  return list;
+}
+
+function renderTracksList() {
+  const tracks = getCurrentTrackList();
+  const current = getCurrentPlayingTrack();
+
+  if (tracks.length === 0) {
+    elRadioTracks.innerHTML = `
+      <div style="text-align:center; padding:24px; color:var(--sand-dim); font-size:13.5px;">
+        No songs found matching your search.
+      </div>
+    `;
+    return;
+  }
+
+  elRadioTracks.innerHTML = tracks.map((track) => {
+    const isPlayingThis = current && current.id === track.id && isRadioPlaying;
+    const isCurrent = current && current.id === track.id;
+
+    return `
+      <div class="radio-track-row ${isCurrent ? 'tuning-now' : ''}" onclick="selectTrackRow('${track.id}')">
+        <img class="track-thumb-mini" src="${track.cover}" alt="${track.title}">
+        <div class="track-meta-col">
+          <p class="track-row-title">${track.title}</p>
+          <p class="track-row-artist">${track.artist} • ${track.category}</p>
+        </div>
+        <div class="track-right-info" style="display:flex; align-items:center; gap:8px;">
+          <span class="track-duration-text">${track.duration}</span>
+          <span style="color:var(--cream); font-size:13px;">${isPlayingThis ? '⏸' : '▶'}</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function getCurrentPlayingTrack() {
+  const list = getCurrentTrackList();
+  return list[currentTrackIdx] || RADIO_CHANNELS[activeChannelKey].tracks[0];
+}
+
+function tuneInTrack(track, autoPlay = true) {
+  if (!track) return;
+
+  radioAudio.src = track.file;
+  elPlayerTitle.textContent = track.title;
+  elPlayerArtist.textContent = `${track.artist} • Mehfil Radio`;
+  elPlayerArt.src = track.cover;
+  elTimeLabel.textContent = `0:00 / ${track.duration}`;
+  elSeekRange.value = 0;
+
+  if (autoPlay) {
+    radioAudio.play().then(() => {
+      isRadioPlaying = true;
+      updateUI();
+    }).catch(e => console.log('Autoplay:', e));
+  } else {
+    isRadioPlaying = false;
+    updateUI();
+  }
+}
+
+function selectTrackRow(id) {
+  const list = getCurrentTrackList();
+  const idx = list.findIndex(t => t.id === id);
+  if (idx !== -1) {
+    const cur = getCurrentPlayingTrack();
+    if (cur && cur.id === id) {
+      togglePlayback();
+    } else {
+      currentTrackIdx = idx;
+      shufflePointer = shuffledOrder.indexOf(idx);
+      if (shufflePointer === -1) {
+        shuffledOrder.unshift(idx);
+        shufflePointer = 0;
+      }
+      tuneInTrack(list[idx], true);
+    }
+  }
+  closePlaylistModal();
+}
+
+function togglePlayback() {
+  if (radioAudio.paused) {
+    radioAudio.play().then(() => {
+      isRadioPlaying = true;
+      updateUI();
+    }).catch(e => console.error(e));
+  } else {
+    radioAudio.pause();
+    isRadioPlaying = false;
+    updateUI();
+  }
+}
+
+function updateUI() {
+  if (isRadioPlaying) {
+    elPlayIcon.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
+    elPlayerArt.classList.add('spinning');
+  } else {
+    elPlayIcon.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>';
+    elPlayerArt.classList.remove('spinning');
+  }
+  renderTracksList();
+}
+
+function playNextTrack() {
+  const list = getCurrentTrackList();
+  if (list.length === 0) return;
+  if (shuffledOrder.length === 0) rebuildShuffleQueue(false, true);
+
+  if (isShuffleEnabled) {
+    shufflePointer = (shufflePointer + 1) % shuffledOrder.length;
+    currentTrackIdx = shuffledOrder[shufflePointer];
+  } else {
+    currentTrackIdx = (currentTrackIdx + 1) % list.length;
+  }
+  tuneInTrack(list[currentTrackIdx], true);
+}
+
+function playPrevTrack() {
+  const list = getCurrentTrackList();
+  if (list.length === 0) return;
+  if (radioAudio.currentTime > 3) {
+    radioAudio.currentTime = 0;
+    return;
+  }
+  if (shuffledOrder.length === 0) rebuildShuffleQueue(false, true);
+
+  if (isShuffleEnabled) {
+    shufflePointer = (shufflePointer - 1 + shuffledOrder.length) % shuffledOrder.length;
+    currentTrackIdx = shuffledOrder[shufflePointer];
+  } else {
+    currentTrackIdx = (currentTrackIdx - 1 + list.length) % list.length;
+  }
+  tuneInTrack(list[currentTrackIdx], true);
+}
+
+function onSeekAudio(val) {
+  if (!isNaN(radioAudio.duration)) {
+    radioAudio.currentTime = (val / 100) * radioAudio.duration;
+  }
+}
+
+function setAudioVolume(val) {
+  radioAudio.volume = val / 100;
+}
+
+function formatTime(sec) {
+  if (isNaN(sec)) return '0:00';
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return `${m}:${s.toString().padStart(2, '0')}`;
+}
+
+// Modal Handlers
+function openPlaylistModal() {
+  elPlaylistModal.classList.add('open');
+}
+function closePlaylistModal() {
+  elPlaylistModal.classList.remove('open');
+}
+function closeModalOnBackdrop(e) {
+  if (e.target === elPlaylistModal) closePlaylistModal();
+}
+
+// Sleep Timer Functionality
+function toggleSleepTimer() {
+  const options = [0, 15, 30, 45, 60];
+  const curIdx = options.indexOf(sleepTimerMinutes);
+  const next = options[(curIdx + 1) % options.length];
+  sleepTimerMinutes = next;
+
+  if (sleepTimerTimeout) {
+    clearTimeout(sleepTimerTimeout);
+    sleepTimerTimeout = null;
+  }
+
+  const labelEl = document.getElementById('sleepTimerLabel');
+  if (next === 0) {
+    labelEl.textContent = '⏳ Sleep Timer';
+  } else {
+    labelEl.textContent = `⏳ Sleep (${next}m)`;
+    sleepTimerTimeout = setTimeout(() => {
+      let vol = radioAudio.volume;
+      const interval = setInterval(() => {
+        if (vol > 0.05) {
+          vol -= 0.05;
+          radioAudio.volume = Math.max(0, vol);
+        } else {
+          clearInterval(interval);
+          radioAudio.pause();
+          isRadioPlaying = false;
+          updateUI();
+          stopAmbience();
+          labelEl.textContent = '⏳ Sleep Timer';
+        }
+      }, 200);
+    }, next * 60 * 1000);
+  }
+}
+
+// Radio Static Tuning Sound FX
+function playTunerStaticSound() {
+  const flash = document.getElementById('noiseFlash');
+  flash.classList.add('flash');
+  setTimeout(() => flash.classList.remove('flash'), 180);
+
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!webAudioCtx) webAudioCtx = new AudioCtx();
+    if (webAudioCtx.state === 'suspended') webAudioCtx.resume();
+    const bufferSize = webAudioCtx.sampleRate * 0.14;
+    const buffer = webAudioCtx.createBuffer(1, bufferSize, webAudioCtx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * 0.035;
+    const noise = webAudioCtx.createBufferSource();
+    noise.buffer = buffer;
+    noise.connect(webAudioCtx.destination);
+    noise.start();
+  } catch(e){}
+}
+
+// Procedural Ambient Sound Engine
+function toggleAmbience(type) {
+  if (currentAmbientType === type) {
+    stopAmbience();
+    return;
+  }
+  stopAmbience();
+  currentAmbientType = type;
+  
+  const btn = document.getElementById(`amb_${type}`);
+  if (btn) btn.classList.add('active');
+
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!webAudioCtx) webAudioCtx = new AudioCtx();
+  if (webAudioCtx.state === 'suspended') webAudioCtx.resume();
+
+  if (type === 'rain' || type === 'chai' || type === 'breeze' || type === 'ganga') {
+    const bufferSize = webAudioCtx.sampleRate * 2;
+    const buffer = webAudioCtx.createBuffer(1, bufferSize, webAudioCtx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * 0.045;
+    const noise = webAudioCtx.createBufferSource();
+    noise.buffer = buffer;
+    noise.loop = true;
+    const filter = webAudioCtx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.value = (type === 'rain') ? 800 : (type === 'chai') ? 1200 : (type === 'ganga') ? 500 : 400;
+    const gain = webAudioCtx.createGain();
+    gain.gain.value = 0.22;
+    noise.connect(filter);
+    filter.connect(gain);
+    gain.connect(webAudioCtx.destination);
+    noise.start();
+    activeAmbientNode = noise;
+  } else if (type === 'om' || type === 'sitar') {
+    const osc = webAudioCtx.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.value = (type === 'om') ? 108 : 216;
+    const gain = webAudioCtx.createGain();
+    gain.gain.value = 0.2;
+    osc.connect(gain);
+    gain.connect(webAudioCtx.destination);
+    osc.start();
+    activeAmbientNode = osc;
+  } else if (type === 'bell' || type === 'guitar') {
+    const osc = webAudioCtx.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime((type === 'bell') ? 528 : 440, webAudioCtx.currentTime);
+    const gain = webAudioCtx.createGain();
+    gain.gain.setValueAtTime(0.35, webAudioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, webAudioCtx.currentTime + 3);
+    osc.connect(gain);
+    gain.connect(webAudioCtx.destination);
+    osc.start();
+    osc.stop(webAudioCtx.currentTime + 3.2);
+    setTimeout(() => stopAmbience(), 3200);
+  }
+}
+
+function stopAmbience() {
+  if (activeAmbientNode) {
+    try { activeAmbientNode.stop(); } catch(e){}
+    activeAmbientNode = null;
+  }
+  document.querySelectorAll('.ambient-chip-btn').forEach(b => b.classList.remove('active'));
+  currentAmbientType = null;
+}
+
+// Global Keyboard shortcuts for Laptop / Desktop Users
+window.addEventListener('keydown', (e) => {
+  if (e.target.tagName.toLowerCase() === 'input') return;
+  if (e.code === 'Space') {
+    e.preventDefault();
+    togglePlayback();
+  } else if (e.code === 'ArrowRight') {
+    e.preventDefault();
+    playNextTrack();
+  } else if (e.code === 'ArrowLeft') {
+    e.preventDefault();
+    playPrevTrack();
+  } else if (e.code === 'KeyL') {
+    e.preventDefault();
+    openPlaylistModal();
+  }
+});
+
+document.addEventListener('DOMContentLoaded', initRadio);
+</script>
+</body>
+</html>

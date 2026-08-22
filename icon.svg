@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#180a0a" />
+      <stop offset="50%" stop-color="#2d1214" />
+      <stop offset="100%" stop-color="#0a0505" />
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE29F" />
+      <stop offset="40%" stop-color="#D4AF37" />
+      <stop offset="100%" stop-color="#996515" />
+    </linearGradient>
+    <linearGradient id="saffronGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF9933" />
+      <stop offset="60%" stop-color="#E65100" />
+      <stop offset="100%" stop-color="#8B1E0F" />
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="10" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+  
+  <!-- Outer Rounded Shield -->
+  <rect width="512" height="512" rx="128" fill="url(#bgGrad)" stroke="url(#goldGrad)" stroke-width="6"/>
+  
+  <!-- Subtle Circular Aura -->
+  <circle cx="256" cy="256" r="190" fill="none" stroke="url(#goldGrad)" stroke-width="1.5" opacity="0.25" stroke-dasharray="8 8"/>
+  <circle cx="256" cy="256" r="160" fill="none" stroke="url(#goldGrad)" stroke-width="2" opacity="0.4"/>
+  
+  <!-- Moon / Diya Flame Aura for Raat & Devotional Harmony -->
+  <path d="M256,90 C310,130 350,190 350,260 C350,335 295,395 220,405 C290,385 330,325 330,260 C330,195 295,135 256,90 Z" fill="url(#goldGrad)" opacity="0.3" filter="url(#glow)"/>
+  
+  <!-- Elegant Musical Harp / Mehfil Motif -->
+  <path d="M190,140 C220,130 290,140 310,180 C325,210 315,250 280,270 C240,290 230,320 230,360 L220,360 C220,310 235,280 270,260 C300,240 305,210 295,190 C280,160 220,150 190,160 Z" fill="url(#goldGrad)" filter="url(#glow)"/>
+  
+  <!-- Center Glowing Flame / Musical Core -->
+  <circle cx="256" cy="256" r="18" fill="url(#saffronGrad)" filter="url(#glow)"/>
+  <circle cx="256" cy="256" r="9" fill="#FFF8E7"/>
+  
+  <!-- Floating Melodic Notes -->
+  <path d="M330,130 C330,120 340,110 355,110 L370,110 L370,145 C365,142 358,140 350,142 C340,145 335,155 340,165 C345,175 358,178 368,172 C375,168 378,160 378,150 L378,120 L395,120 L395,110 L370,110 Z" fill="url(#goldGrad)"/>
+  
+  <!-- Calligraphy Style 'M' at Base -->
+  <text x="256" y="445" font-family="'Cinzel', 'Cinzel Decorative', serif, 'Plus Jakarta Sans'" font-size="44" font-weight="700" fill="url(#goldGrad)" text-anchor="middle" letter-spacing="8">MEHFIL</text>
+</svg>
