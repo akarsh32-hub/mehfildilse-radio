@@ -1,0 +1,12 @@
+﻿/*
+  Access-Control-Allow-Origin: *
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+
+/audio/*
+  Cache-Control: public, max-age=31536000, immutable
+  Accept-Ranges: bytes
+
+/audio_bhakti/*
+  Cache-Control: public, max-age=31536000, immutable
+  Accept-Ranges: bytes
