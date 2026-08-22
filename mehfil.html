@@ -1346,7 +1346,7 @@ body.mode-devotional .radio-track-row.tuning-now {
       <!-- Navigation Chips -->
       <nav class="header-nav">
         <button class="saloon-chip active" id="chipNewSongs" onclick="selectChannel('new_songs')">
-          🌟 New Songs (63+)
+          🌟 New Songs (67+)
         </button>
         <button class="saloon-chip" id="chipDevo" onclick="selectChannel('devotional')">
           🪔 Bhakti (36)
@@ -1389,7 +1389,7 @@ body.mode-devotional .radio-track-row.tuning-now {
       <!-- Primary Channel Switcher -->
       <div class="section-switch-container">
         <button class="channel-btn active" id="tabChannelNew" onclick="selectChannel('new_songs')">
-          🌟 63+ New Songs & 3 Long-Play Sets
+          🌟 67+ New Songs & Mixtape
         </button>
         <button class="channel-btn" id="tabChannelDevo" onclick="selectChannel('devotional')">
           🪔 36+ Bhakti & Shoorveer Tracks
@@ -1399,7 +1399,7 @@ body.mode-devotional .radio-track-row.tuning-now {
       <!-- Action Buttons Row -->
       <div class="drawer-toggle-wrapper">
         <button class="btn-open-drawer" onclick="openPlaylistModal()">
-          <span id="drawerBtnLabel">📑 View 63+ New Mehfil Tracks</span>
+          <span id="drawerBtnLabel">📑 View 67+ New Mehfil Tracks</span>
         </button>
         <button class="btn-secondary-chip" onclick="toggleSleepTimer()">
           <span id="sleepTimerLabel">⏳ Sleep Timer</span>
@@ -1588,17 +1588,17 @@ const RADIO_CHANNELS = {
     dialTag: "TODAY'S TRENDING HITS · 98.4 FM",
     heading: "MEHFIL",
     quote: "गाने स्किप मत करना, बस एक बार शुरू कर दो... बाक़ी मूड मैं बना दूँगा",
-    drawerBtn: "📑 View 63+ New Mehfil Tracks",
+    drawerBtn: "📑 View 67+ New Mehfil Tracks",
     slide2Title: "MEHFIL",
     slide2Sub: "MEHFIL RADIO",
-    slide2Story: "“हुनर-ए-महफ़िल यही है कि यहाँ गाने स्किप नहीं किए जाते... बस एक बार प्ले दबाकर आँखें मूँद लो, बाक़ी का सारा मूड यह महफ़िल खुद ब खुद बना देगी।”<br><span style='opacity:0.8; font-size:13px; margin-top:6px; display:block;'>63+ असली सुपरहिट गानों और 3 लंबी 2-3 घंटे की नॉन-स्टॉप टेप्स के साथ हर पल एक मीठा सा अहसास। Curated with soul by <b>Akarsh Singh</b>.</span>",
+    slide2Story: "“हुनर-ए-महफ़िल यही है कि यहाँ गाने स्किप नहीं किए जाते... बस एक बार प्ले दबाकर आँखें मूँद लो, बाक़ी का सारा मूड यह महफ़िल खुद ब खुद बना देगी।”<br><span style='opacity:0.8; font-size:13px; margin-top:6px; display:block;'>67+ असली सुपरहिट गानों और 2-3 घंटे की नॉन-स्टॉप टेप्स के साथ हर पल एक मीठा सा अहसास। Curated with soul by <b>Akarsh Singh</b>.</span>",
     ambience: [
       { id: "rain", label: "🌧️ Rain" },
       { id: "chai", label: "☕ Chai" },
       { id: "guitar", label: "🎸 Strings" },
       { id: "breeze", label: "🍃 Breeze" }
     ],
-    title: "🌟 63+ Real Audio Tracks (New Mehfil Library)",
+    title: "🌟 67+ Real Audio Tracks (New Mehfil Library)",
     filters: ["All", "3-Hour Sets", "Romantic", "Lo-Fi", "Soulful", "Trending", "Punjabi"],
     tracks: [
       // LONG-PLAY CONTINUOUS MIXTAPE
@@ -1611,6 +1611,11 @@ const RADIO_CHANNELS = {
         cover: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=800&auto=format&fit=crop",
         file: "audio/love-playlist-2026.mp3"
       },
+
+      // LATEST FRESH ADDITIONS (3 NEW TRACKS)
+      { id: "ns-latest-1", title: "Ambarsariya", artist: "Sona Mohapatra, Ram Sampath", category: "Trending", duration: "4:08", cover: "https://images.unsplash.com/photo-1518495973542-4542c06a5843?q=80&w=800&auto=format&fit=crop", file: "audio/ambarsariya-sona-mohapatra.mp3" },
+      { id: "ns-latest-2", title: "Haareya", artist: "Arijit Singh, Sachin-Jigar", category: "Romantic", duration: "3:34", cover: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=800&auto=format&fit=crop", file: "audio/haareya-arijit-singh.mp3" },
+      { id: "ns-latest-3", title: "Thoda Thoda Pyaar", artist: "Stebin Ben, Nilesh Ahuja", category: "Romantic", duration: "4:04", cover: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=800&auto=format&fit=crop", file: "audio/thoda-thoda-pyaar-stebin-ben.mp3" },
 
       // NEWLY ADDED FRESH SUPERHITS (16 TRACKS)
       { id: "ns-new-1", title: "Aaj Se Teri", artist: "Arijit Singh, Amit Trivedi", category: "Romantic", duration: "5:12", cover: "https://images.unsplash.com/photo-1518495973542-4542c06a5843?q=80&w=800&auto=format&fit=crop", file: "audio/aaj-se-teri-arijit.mp3" },
