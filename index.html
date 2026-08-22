@@ -1346,7 +1346,7 @@ body.mode-devotional .radio-track-row.tuning-now {
       <!-- Navigation Chips -->
       <nav class="header-nav">
         <button class="saloon-chip active" id="chipNewSongs" onclick="selectChannel('new_songs')">
-          🌟 New Songs (67+)
+          🌟 New Songs (69+)
         </button>
         <button class="saloon-chip" id="chipDevo" onclick="selectChannel('devotional')">
           🪔 Bhakti (36)
@@ -1389,7 +1389,7 @@ body.mode-devotional .radio-track-row.tuning-now {
       <!-- Primary Channel Switcher -->
       <div class="section-switch-container">
         <button class="channel-btn active" id="tabChannelNew" onclick="selectChannel('new_songs')">
-          🌟 67+ New Songs & Mixtape
+          🌟 69+ New Songs & 3 Long-Play Sets
         </button>
         <button class="channel-btn" id="tabChannelDevo" onclick="selectChannel('devotional')">
           🪔 36+ Bhakti & Shoorveer Tracks
@@ -1399,7 +1399,7 @@ body.mode-devotional .radio-track-row.tuning-now {
       <!-- Action Buttons Row -->
       <div class="drawer-toggle-wrapper">
         <button class="btn-open-drawer" onclick="openPlaylistModal()">
-          <span id="drawerBtnLabel">📑 View 67+ New Mehfil Tracks</span>
+          <span id="drawerBtnLabel">📑 View 69+ New Mehfil Tracks</span>
         </button>
         <button class="btn-secondary-chip" onclick="toggleSleepTimer()">
           <span id="sleepTimerLabel">⏳ Sleep Timer</span>
@@ -1588,23 +1588,41 @@ const RADIO_CHANNELS = {
     dialTag: "TODAY'S TRENDING HITS · 98.4 FM",
     heading: "MEHFIL",
     quote: "गाने स्किप मत करना, बस एक बार शुरू कर दो... बाक़ी मूड मैं बना दूँगा",
-    drawerBtn: "📑 View 67+ New Mehfil Tracks",
+    drawerBtn: "📑 View 69+ New Mehfil Tracks",
     slide2Title: "MEHFIL",
     slide2Sub: "MEHFIL RADIO",
-    slide2Story: "“हुनर-ए-महफ़िल यही है कि यहाँ गाने स्किप नहीं किए जाते... बस एक बार प्ले दबाकर आँखें मूँद लो, बाक़ी का सारा मूड यह महफ़िल खुद ब खुद बना देगी।”<br><span style='opacity:0.8; font-size:13px; margin-top:6px; display:block;'>67+ असली सुपरहिट गानों और 2-3 घंटे की नॉन-स्टॉप टेप्स के साथ हर पल एक मीठा सा अहसास। Curated with soul by <b>Akarsh Singh</b>.</span>",
+    slide2Story: "“हुनर-ए-महफ़िल यही है कि यहाँ गाने स्किप नहीं किए जाते... बस एक बार प्ले दबाकर आँखें मूँद लो, बाक़ी का सारा मूड यह महफ़िल खुद ब खुद बना देगी।”<br><span style='opacity:0.8; font-size:13px; margin-top:6px; display:block;'>69+ असली सुपरहिट गानों और 3 लंबी 2-3 घंटे की नॉन-स्टॉप टेप्स के साथ हर पल एक मीठा सा अहसास। Curated with soul by <b>Akarsh Singh</b>.</span>",
     ambience: [
       { id: "rain", label: "🌧️ Rain" },
       { id: "chai", label: "☕ Chai" },
       { id: "guitar", label: "🎸 Strings" },
       { id: "breeze", label: "🍃 Breeze" }
     ],
-    title: "🌟 67+ Real Audio Tracks (New Mehfil Library)",
+    title: "🌟 69+ Real Audio Tracks (New Mehfil Library)",
     filters: ["All", "3-Hour Sets", "Romantic", "Lo-Fi", "Soulful", "Trending", "Punjabi"],
     tracks: [
-      // LONG-PLAY CONTINUOUS MIXTAPE
+      // LONG-PLAY CONTINUOUS 2-HOUR & 3-HOUR SETS
       {
         id: "lp-1",
-        title: "Tape 01: Midnight Romance & Hindi Love (Continuous Mixtape)",
+        title: "Tape 01: Non Stop Road Trip Love Hits (3-Hour Special)",
+        artist: "50 Superhit Romantic Love Songs • Mehfil Radio",
+        category: "3-Hour Sets",
+        duration: "180:00",
+        cover: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=800&auto=format&fit=crop",
+        file: "audio/road-trip-love-3hr.mp3"
+      },
+      {
+        id: "lp-2",
+        title: "Tape 02: Top 30 Romantic Hindi Songs Audio Jukebox",
+        artist: "Bollywood Love Songs & Evergreen Melodies • Mehfil Radio",
+        category: "3-Hour Sets",
+        duration: "135:00",
+        cover: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=800&auto=format&fit=crop",
+        file: "audio/top30-romantic-jukebox.mp3"
+      },
+      {
+        id: "lp-3",
+        title: "Tape 03: Midnight Romance & Hindi Love (Continuous Mixtape)",
         artist: "Curated Late Night Hindi Love Hits • Mehfil Radio",
         category: "3-Hour Sets",
         duration: "120:00",
@@ -2045,7 +2063,11 @@ function onSearchTracks(val) {
 function getCurrentTrackList() {
   let list = RADIO_CHANNELS[activeChannelKey].tracks;
   if (activeFilter !== 'All') {
-    list = list.filter(t => t.category === activeFilter);
+    if (activeFilter === 'Romantic') {
+      list = list.filter(t => t.category === 'Romantic' || t.category === '3-Hour Sets');
+    } else {
+      list = list.filter(t => t.category === activeFilter);
+    }
   }
   if (currentSearchQuery) {
     list = list.filter(t => 
