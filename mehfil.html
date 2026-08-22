@@ -1874,6 +1874,24 @@ function initRadio() {
     playNextTrack();
   });
 
+  radioAudio.addEventListener('error', (err) => {
+    console.warn('Audio streaming notice:', err);
+  });
+
+  // Global user-gesture unlock for Chrome/Safari autoplay policies
+  const unlockAudio = () => {
+    if (!isRadioPlaying && radioAudio.paused && radioAudio.currentTime === 0) {
+      radioAudio.play().then(() => {
+        isRadioPlaying = true;
+        updateUI();
+      }).catch(() => {});
+    }
+    document.removeEventListener('click', unlockAudio);
+    document.removeEventListener('touchstart', unlockAudio);
+  };
+  document.addEventListener('click', unlockAudio, { once: true });
+  document.addEventListener('touchstart', unlockAudio, { once: true });
+
   // Live listeners simulation
   setInterval(() => {
     const base = 1460 + Math.floor(Math.random() * 40);
