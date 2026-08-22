@@ -1604,10 +1604,10 @@ const RADIO_CHANNELS = {
       // LONG-PLAY CONTINUOUS 2-HOUR & 3-HOUR SETS
       {
         id: "lp-1",
-        title: "Tape 01: Non Stop Road Trip Love Hits (3-Hour Special)",
+        title: "Tape 01: Non Stop Road Trip Love Hits (3.5-Hour Special)",
         artist: "50 Superhit Romantic Love Songs • Mehfil Radio",
         category: "3-Hour Sets",
-        duration: "180:00",
+        duration: "3:39:23",
         cover: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=800&auto=format&fit=crop",
         file: "audio/road-trip-love-3hr.mp3"
       },
@@ -1616,7 +1616,7 @@ const RADIO_CHANNELS = {
         title: "Tape 02: Top 30 Romantic Hindi Songs Audio Jukebox",
         artist: "Bollywood Love Songs & Evergreen Melodies • Mehfil Radio",
         category: "3-Hour Sets",
-        duration: "135:00",
+        duration: "2:25:21",
         cover: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=800&auto=format&fit=crop",
         file: "audio/top30-romantic-jukebox.mp3"
       },
@@ -1625,7 +1625,7 @@ const RADIO_CHANNELS = {
         title: "Tape 03: Midnight Romance & Hindi Love (Continuous Mixtape)",
         artist: "Curated Late Night Hindi Love Hits • Mehfil Radio",
         category: "3-Hour Sets",
-        duration: "120:00",
+        duration: "10:32",
         cover: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=800&auto=format&fit=crop",
         file: "audio/love-playlist-2026.mp3"
       },
@@ -1885,8 +1885,14 @@ function initRadio() {
   rebuildShuffleQueue(false, false);
 
   // Audio timeline listeners
+  radioAudio.addEventListener('loadedmetadata', () => {
+    if (!isNaN(radioAudio.duration) && isFinite(radioAudio.duration)) {
+      elTimeLabel.textContent = `${formatTime(radioAudio.currentTime)} / ${formatTime(radioAudio.duration)}`;
+    }
+  });
+
   radioAudio.addEventListener('timeupdate', () => {
-    if (!isNaN(radioAudio.duration)) {
+    if (!isNaN(radioAudio.duration) && isFinite(radioAudio.duration)) {
       const prog = (radioAudio.currentTime / radioAudio.duration) * 100;
       elSeekRange.value = prog || 0;
       elTimeLabel.textContent = `${formatTime(radioAudio.currentTime)} / ${formatTime(radioAudio.duration)}`;
@@ -2225,9 +2231,13 @@ function setAudioVolume(val) {
 }
 
 function formatTime(sec) {
-  if (isNaN(sec)) return '0:00';
-  const m = Math.floor(sec / 60);
+  if (isNaN(sec) || !isFinite(sec)) return '0:00';
+  const h = Math.floor(sec / 3600);
+  const m = Math.floor((sec % 3600) / 60);
   const s = Math.floor(sec % 60);
+  if (h > 0) {
+    return `${h}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+  }
   return `${m}:${s.toString().padStart(2, '0')}`;
 }
 
